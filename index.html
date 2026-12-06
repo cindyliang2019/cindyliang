@@ -3,13 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Website</title>
+    <title>Cindy Liang — Journalism Portfolio, Fall 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div id="app">
-      <h1 class="title">Hello</h1>
-      <div class="box"></div>
-    </div>
+    <nav class="controls" aria-label="Page options">
+      <a class="btn" id="skip-intro" href="#paper">Skip intro</a>
+      <button class="btn" id="toggle-plain" type="button" aria-pressed="false">Plain text</button>
+    </nav>
+
+    <!-- 1. Storybook intro (placeholder until the art is in) -->
+    <section id="intro" aria-label="Intro">
+      <div class="intro-scene">
+        <p class="intro-caption">Once upon a Fall 2026…</p>
+        <p class="intro-hint">Scroll down</p>
+      </div>
+    </section>
+
+    <!-- 2. The newspaper -->
+    <main id="paper" tabindex="-1">
+      <div class="sheet">
+        <header class="masthead">
+          <p class="masthead-meta" data-meta></p>
+          <h1 class="masthead-title" data-name></h1>
+          <p class="masthead-sub">Journalism Portfolio</p>
+        </header>
+        <div class="paper-body" data-paper></div>
+      </div>
+    </main>
+
+    <!-- Plain-text version of all content -->
+    <article id="plain" hidden></article>
+
+    <noscript>
+      <p class="noscript">This page needs JavaScript to load its content. The plain text is in
+        <a href="/content.json">content.json</a>.</p>
+    </noscript>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
