@@ -19,7 +19,7 @@ All copy lives in `public/content.json`, labeled Fall 2026:
 ## Build plan (do in order, one step at a time)
 1. [x] Vite + vanilla JS + GSAP, git init. (Node is not installed yet: `npm install` still needed.)
 2. [x] `public/content.json` with placeholder entries for everything listed.
-3. [ ] Newspaper page layouts from content.json: masthead, contents, a page per category.
+3. [x] Newspaper page layouts from content.json: masthead, contents, a page per category.
 4. [ ] 3D page turns with a curved lift and shading while it turns.
 5. [ ] Cursor tilt with spring physics, soft cast shadows, paper grain.
 6. [x] Plain-text view and a Skip intro button that jumps straight to the newspaper.

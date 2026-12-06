@@ -32,14 +32,12 @@
 
     <!-- 2. The newspaper -->
     <main id="paper" tabindex="-1">
-      <div class="sheet">
-        <header class="masthead">
-          <p class="masthead-meta" data-meta></p>
-          <h1 class="masthead-title" data-name></h1>
-          <p class="masthead-sub">Journalism Portfolio</p>
-        </header>
-        <div class="paper-body" data-paper></div>
-      </div>
+      <div class="book" data-book aria-roledescription="newspaper"></div>
+      <nav class="book-nav" aria-label="Newspaper pages">
+        <button class="btn" type="button" data-prev>← Prev</button>
+        <span class="book-indicator" data-indicator aria-live="polite"></span>
+        <button class="btn" type="button" data-next>Next →</button>
+      </nav>
     </main>
 
     <!-- Plain-text version of all content -->

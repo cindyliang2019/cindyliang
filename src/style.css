@@ -138,100 +138,196 @@ a:focus-visible {
 
 /* ---------- Newspaper ---------- */
 #paper {
-  padding: clamp(1rem, 4vw, 4rem) clamp(0.5rem, 3vw, 2rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1rem;
+  padding: 4rem clamp(0.5rem, 3vw, 2rem) 1.5rem;
   outline: none;
 }
 
-.sheet {
-  max-width: 1100px;
-  margin: 0 auto;
+.book {
+  position: relative;
+  width: min(1100px, 94vw);
+  height: min(calc(100svh - 8.5rem), 780px);
+  min-height: 420px;
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
   background: var(--paper);
-  padding: clamp(1.25rem, 4vw, 3rem);
+  color: var(--ink);
+  padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 3.5vw, 2.75rem);
   box-shadow:
     0 1px 2px rgb(0 0 0 / 0.08),
     0 18px 40px -12px rgb(0 0 0 / 0.3);
 }
 
+.page[hidden] {
+  display: none;
+}
+
+.folio {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 500 0.7rem/1 var(--headline);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.page-body {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+/* Masthead (front page) */
 .masthead {
   text-align: center;
   border-bottom: 4px double var(--rule);
-  padding-bottom: 1rem;
-  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .masthead-meta,
 .masthead-sub {
-  font: 500 0.85rem/1 var(--headline);
-  letter-spacing: 0.15em;
+  font: 500 0.8rem/1 var(--headline);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   margin: 0;
 }
 
 .masthead-title {
-  font: 700 clamp(2.75rem, 10vw, 6.5rem) / 1 var(--headline);
+  font: 700 clamp(2.75rem, 9vw, 6.5rem) / 1 var(--headline);
   text-transform: uppercase;
-  margin: 0.4rem 0;
+  margin: 0.35rem 0;
 }
 
-.front {
+.front-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 1fr 1.4fr;
   gap: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 1.5rem;
 }
 
-.rail {
+.section-label {
+  font: 700 1rem/1 var(--headline);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--rule);
+  padding-bottom: 0.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.contents ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contents button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  width: 100%;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 400 0.95rem/1.25 var(--serif);
+  text-align: left;
+  cursor: pointer;
+}
+
+.contents button:hover .toc-label {
+  text-decoration: underline;
+}
+
+.toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--muted);
+  transform: translateY(-0.25em);
+}
+
+.toc-page {
+  font: 600 0.95rem/1 var(--headline);
+}
+
+.front-lead {
   border-left: 1px solid var(--rule);
   padding-left: 2rem;
-  display: grid;
-  gap: 1.5rem;
-  align-content: start;
 }
 
-.lead {
-  columns: 2 16rem;
-  column-gap: 2rem;
+.continued {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: italic 600 0.95rem/1.3 var(--serif);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
 }
 
-.lead h2 {
-  column-span: all;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-}
-
-.story h2,
-.story h3 {
-  font-family: var(--headline);
-  font-weight: 700;
-  text-transform: uppercase;
-  line-height: 1.05;
-  margin: 0 0 0.6rem;
-}
-
-.story h2 {
-  font-size: 1.6rem;
-}
-
-.story h3 {
-  font-size: 1.3rem;
-}
-
-.story p {
+/* Articles */
+.article p {
   margin: 0 0 0.8rem;
 }
 
 .kicker {
-  column-span: all;
-  font: 500 0.75rem/1 var(--headline);
-  letter-spacing: 0.12em;
+  font: 500 0.72rem/1.2 var(--headline);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
+  margin: 0 0 0.4rem !important;
 }
 
-.box {
-  border: 2px solid var(--rule);
-  padding: 1rem;
+.headline {
+  font: 700 clamp(2rem, 5vw, 3.5rem) / 1 var(--headline);
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+}
+
+.front-lead .headline {
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.deck {
+  font-style: italic;
+  font-size: 1.15rem;
+}
+
+.byline {
+  font: 600 0.8rem/1 var(--headline);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.45rem 0;
+  margin-bottom: 1rem !important;
+}
+
+.columns {
+  columns: 17rem;
+  column-gap: 2rem;
+  column-rule: 1px solid #ddd;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.columns p:first-child:not(.draft)::first-letter {
+  float: left;
+  font: 700 3.4em/0.85 var(--headline);
+  padding: 0.05em 0.08em 0 0;
 }
 
 .links {
@@ -243,15 +339,31 @@ a:focus-visible {
   color: var(--ink);
 }
 
-.commentaries {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
-  gap: 1.5rem 2rem;
-}
-
 .draft {
   color: var(--muted);
   font-style: italic;
+  text-align: left;
+}
+
+/* Page navigation */
+.book-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.book-indicator {
+  font: 500 0.8rem/1 var(--headline);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  min-width: 9rem;
+  text-align: center;
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: var(--paper);
 }
 
 /* ---------- Plain-text view ---------- */
@@ -282,15 +394,23 @@ body.plain-mode #skip-intro {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 760px) {
-  .front {
+  .front-grid {
     grid-template-columns: 1fr;
   }
 
-  .rail {
+  .front-lead {
     border-left: 0;
     padding-left: 0;
     border-top: 1px solid var(--rule);
-    padding-top: 1.5rem;
+    padding-top: 1rem;
+  }
+
+  .folio span:nth-child(2) {
+    display: none;
+  }
+
+  .columns {
+    text-align: left;
   }
 
   .controls {

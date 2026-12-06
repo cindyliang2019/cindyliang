@@ -1,6 +1,9 @@
 // Loads content.json and renders it twice: as the newspaper and as plain text.
 import { hillside } from './art/hillside.js';
 import { svgToImg } from './art/kit.js';
+import { el, paragraphs, linkList, commentaryTitle } from './dom.js';
+import { buildPages } from './paper/pages.js';
+import { createBook } from './paper/book.js';
 
 function renderIntro() {
   const scene = document.querySelector('[data-scene="hillside"]');
@@ -15,89 +18,12 @@ function renderIntro() {
   scene.prepend(skyImg, landImg);
 }
 
-const DRAFT = '[Draft: add this text in content.json]';
-
-function el(tag, props = {}, children = []) {
-  const node = document.createElement(tag);
-  Object.assign(node, props);
-  for (const child of [].concat(children)) {
-    if (child) node.append(child);
-  }
-  return node;
-}
-
-function paragraphs(body) {
-  const text = (body || '').trim();
-  if (!text) return [el('p', { className: 'draft', textContent: DRAFT })];
-  return text.split(/\n\s*\n/).map((p) => el('p', { textContent: p.trim() }));
-}
-
-function links(data) {
-  const items = [
-    ['Resume', data.links.resume],
-    ['Staff bio', data.links.staffBio],
-  ];
-  return el(
-    'ul',
-    { className: 'links' },
-    items.map(([label, href]) =>
-      el('li', {}, href
-        ? el('a', { href, textContent: label, target: '_blank', rel: 'noopener' })
-        : el('span', { className: 'draft', textContent: `${label} (link coming soon)` })),
-    ),
-  );
-}
-
-function commentaryTitle(c) {
-  return c.title?.trim() || c.category;
-}
-
-function renderPaper(data) {
-  document.querySelector('[data-name]').textContent = data.name;
-  document.querySelector('[data-meta]').textContent =
-    `${data.publication} · ${data.term}`;
-
-  const lead = el('article', { className: 'story lead' }, [
-    el('p', { className: 'kicker', textContent: data.term }),
-    el('h2', { textContent: data.reflection.title }),
-    ...paragraphs(data.reflection.body),
-  ]);
-
-  const leadership = el('article', { className: 'story' }, [
-    el('p', { className: 'kicker', textContent: data.term }),
-    el('h2', { textContent: data.leadershipReflection.title }),
-    ...paragraphs(data.leadershipReflection.body),
-  ]);
-
-  const sidebar = el('aside', { className: 'story box' }, [
-    el('h2', { textContent: 'More about me' }),
-    links(data),
-  ]);
-
-  const commentaries = el(
-    'section',
-    { className: 'commentaries', ariaLabel: 'JEA category commentaries' },
-    data.commentaries.map((c) =>
-      el('article', { className: 'story' }, [
-        el('p', { className: 'kicker', textContent: `${c.category} · ${data.term}` }),
-        el('h3', { textContent: commentaryTitle(c) }),
-        ...paragraphs(c.body),
-      ]),
-    ),
-  );
-
-  document.querySelector('[data-paper]').append(
-    el('div', { className: 'front' }, [lead, el('div', { className: 'rail' }, [leadership, sidebar])]),
-    commentaries,
-  );
-}
-
 function renderPlain(data) {
   const plain = document.getElementById('plain');
   plain.append(
     el('h1', { textContent: `${data.name}: Journalism Portfolio` }),
     el('p', { textContent: `${data.publication}, ${data.term}` }),
-    links(data),
+    linkList(data),
     el('h2', { textContent: `${data.reflection.title} (${data.term})` }),
     ...paragraphs(data.reflection.body),
     el('h2', { textContent: `${data.leadershipReflection.title} (${data.term})` }),
@@ -143,11 +69,11 @@ async function init() {
   try {
     const res = await fetch('/content.json');
     const data = await res.json();
-    renderPaper(data);
+    createBook(document.getElementById('paper'), buildPages(data));
     renderPlain(data);
   } catch (err) {
     console.error('Could not load content.json', err);
-    document.querySelector('[data-paper]').textContent = 'Could not load content.';
+    document.querySelector('[data-book]').textContent = 'Could not load content.';
   }
 }
 

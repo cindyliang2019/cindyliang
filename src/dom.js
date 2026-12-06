@@ -1,0 +1,45 @@
+// Tiny DOM helpers shared by the newspaper and the plain-text view.
+
+export const DRAFT = '[Draft: add this text in content.json]';
+
+export function el(tag, props = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key.startsWith('data-') || key.startsWith('aria-')) node.setAttribute(key, value);
+    else node[key] = value;
+  }
+  for (const child of [].concat(children)) {
+    if (child) node.append(child);
+  }
+  return node;
+}
+
+export function paragraphs(body) {
+  const text = (body || '').trim();
+  if (!text) return [el('p', { className: 'draft', textContent: DRAFT })];
+  return text.split(/\n\s*\n/).map((p) => el('p', { textContent: p.trim() }));
+}
+
+export function firstWords(body, count) {
+  const words = (body || '').trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return '';
+  return words.slice(0, count).join(' ') + (words.length > count ? '…' : '');
+}
+
+export function linkList(data) {
+  const items = [
+    ['Resume', data.links.resume],
+    ['Staff bio', data.links.staffBio],
+  ];
+  return el(
+    'ul',
+    { className: 'links' },
+    items.map(([label, href]) =>
+      el('li', {}, href
+        ? el('a', { href, textContent: label, target: '_blank', rel: 'noopener' })
+        : el('span', { className: 'draft', textContent: `${label} (link coming soon)` })),
+    ),
+  );
+}
+
+export const commentaryTitle = (c) => c.title?.trim() || c.category;
