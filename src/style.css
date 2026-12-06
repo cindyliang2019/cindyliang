@@ -153,6 +153,56 @@ a:focus-visible {
   width: min(1100px, 94vw);
   height: min(calc(100svh - 8.5rem), 780px);
   min-height: 420px;
+  perspective: 4800px;
+  perspective-origin: 50% 40%;
+  transform-style: preserve-3d;
+}
+
+/* ---------- Page turn ---------- */
+.leaf {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.strip {
+  position: absolute;
+  top: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+}
+
+.strip-face,
+.strip-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.strip-back {
+  transform: rotateY(180deg);
+  background: #fbfaf6;
+}
+
+.strip-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.page-copy {
+  inset: auto;
+  top: 0;
+  box-shadow: none !important;
+}
+
+.leaf-shadow {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
 }
 
 .page {
