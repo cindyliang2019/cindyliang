@@ -1,0 +1,25 @@
+# Cindy Liang — Journalism Portfolio (The Campanile, Fall 2026)
+
+Due **Dec 17, 2026, 1:40 p.m.** Custom code allowed. Vite + vanilla JS + GSAP.
+
+## Experience
+1. **Scroll-driven storybook intro:** hillside neighborhood with clouds → top-down koi lake with lily pads → yellow hot air balloon carrying a Westie (sage gingham bandana) and a robin (flat cap), basket full of newspapers and bread → papers drop → follow one down onto a porch → zoom in → crossfade into the newspaper.
+2. **White 3D flippable newspaper** that holds all content: white paper, black type, condensed bold headlines, serif body, cast shadows, paper grain, 3D page turns, cursor tilt with spring physics. Small watercolor flowers and bread in the margins, like a nature magazine: tasteful, not busy.
+
+## Art direction
+Soft gouache/watercolor, paper grain, saturated blue sky, lush greens, cream, orange accent. The Westie and the robin react to the cursor (head tilt, tail wag). `inspo/` holds reference images only: they set the mood. Never copy them into the site; all art must be original.
+
+## Content
+All copy lives in `public/content.json`, labeled Fall 2026:
+- 9 JEA category commentaries, ~100 words each (at least 5 required, **including Editing and Leadership & Team Building**)
+- 500-word reflection
+- 300–500-word leadership reflection
+- Resume link, staff bio link
+
+## Rules
+- Always keep a **Skip intro** button.
+- Always keep a **plain-text view** of all content.
+- Mobile support and `prefers-reduced-motion` support.
+- Compress images.
+- Commit to git after each working change.
+- Change one thing at a time; keep it simple.
