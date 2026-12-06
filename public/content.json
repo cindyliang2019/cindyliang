@@ -1,0 +1,30 @@
+{
+  "name": "Cindy Liang",
+  "publication": "The Campanile",
+  "term": "Fall 2026",
+  "links": {
+    "resume": "",
+    "staffBio": ""
+  },
+  "reflection": {
+    "title": "Reflection",
+    "targetWords": 500,
+    "body": ""
+  },
+  "leadershipReflection": {
+    "title": "Leadership Reflection",
+    "targetWords": "300-500",
+    "body": ""
+  },
+  "commentaries": [
+    { "category": "Editing", "required": true, "title": "", "body": "" },
+    { "category": "Leadership & Team Building", "required": true, "title": "", "body": "" },
+    { "category": "Writing", "required": false, "title": "", "body": "" },
+    { "category": "News Gathering & Reporting", "required": false, "title": "", "body": "" },
+    { "category": "Law, Ethics & News Literacy", "required": false, "title": "", "body": "" },
+    { "category": "Photojournalism", "required": false, "title": "", "body": "" },
+    { "category": "Publication Design", "required": false, "title": "", "body": "" },
+    { "category": "Multimedia & Broadcast", "required": false, "title": "", "body": "" },
+    { "category": "Web & Social Media", "required": false, "title": "", "body": "" }
+  ]
+}
