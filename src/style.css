@@ -165,9 +165,9 @@ a:focus-visible {
 
 .book {
   position: relative;
-  width: min(1100px, 94vw);
-  height: min(calc(100svh - 8.5rem), 780px);
-  min-height: 420px;
+  /* A vertical magazine page (US letter proportions), sized to the screen */
+  width: min(94vw, calc((100svh - 8.5rem) * 0.773), 720px);
+  aspect-ratio: 17 / 22;
   perspective: 4800px;
   perspective-origin: 50% 40%;
   transform-style: preserve-3d;
@@ -229,8 +229,9 @@ a:focus-visible {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 3.5vw, 2.75rem);
+  padding: clamp(1rem, 6cqi, 2.5rem) clamp(1rem, 7cqi, 2.75rem);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+  container-type: inline-size;
 }
 
 /* Paper grain on every page */
@@ -264,6 +265,9 @@ a:focus-visible {
   flex: 1;
   overflow: auto;
   min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #d6d6d6 transparent;
+  padding-right: 0.35rem;
 }
 
 /* Masthead (front page) */
@@ -283,15 +287,33 @@ a:focus-visible {
 }
 
 .masthead-title {
-  font: 700 clamp(2.75rem, 9vw, 6.5rem) / 1 var(--headline);
+  font: 700 clamp(2.25rem, 16cqi, 6rem) / 1 var(--headline);
   text-transform: uppercase;
   margin: 0.35rem 0;
 }
 
 .front-grid {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 2rem;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Narrow pages: stack the front page */
+@container (max-width: 440px) {
+  .front-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .front-grid .front-lead {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 1rem;
+  }
+
+  .folio span:nth-child(2) {
+    display: none;
+  }
 }
 
 .section-label {
@@ -339,7 +361,7 @@ a:focus-visible {
 
 .front-lead {
   border-left: 1px solid var(--rule);
-  padding-left: 2rem;
+  padding-left: 1.5rem;
 }
 
 .continued {
@@ -366,13 +388,13 @@ a:focus-visible {
 }
 
 .headline {
-  font: 700 clamp(2rem, 5vw, 3.5rem) / 1 var(--headline);
+  font: 700 clamp(1.75rem, 9cqi, 3.25rem) / 1 var(--headline);
   text-transform: uppercase;
   margin: 0 0 0.5rem;
 }
 
 .front-lead .headline {
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.5rem, 6cqi, 2.25rem);
 }
 
 .deck {
@@ -391,7 +413,7 @@ a:focus-visible {
 }
 
 .columns {
-  columns: 17rem;
+  columns: 14rem;
   column-gap: 2rem;
   column-rule: 1px solid #ddd;
   font-size: 0.95rem;
@@ -470,19 +492,11 @@ body.plain-mode #skip-intro {
 
 /* ---------- Mobile ---------- */
 @media (max-width: 760px) {
-  .front-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .front-lead {
-    border-left: 0;
-    padding-left: 0;
-    border-top: 1px solid var(--rule);
-    padding-top: 1rem;
-  }
-
-  .folio span:nth-child(2) {
-    display: none;
+  /* Phones: a tall page that fills the screen */
+  .book {
+    width: 94vw;
+    aspect-ratio: auto;
+    height: calc(100svh - 8rem);
   }
 
   .columns {
