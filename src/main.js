@@ -4,6 +4,7 @@ import { svgToImg } from './art/kit.js';
 import { el, paragraphs, linkList, commentaryTitle } from './dom.js';
 import { buildPages } from './paper/pages.js';
 import { createBook } from './paper/book.js';
+import { tilt } from './paper/tilt.js';
 
 function renderIntro() {
   const scene = document.querySelector('[data-scene="hillside"]');
@@ -69,7 +70,9 @@ async function init() {
   try {
     const res = await fetch('/content.json');
     const data = await res.json();
-    createBook(document.getElementById('paper'), buildPages(data));
+    const paper = document.getElementById('paper');
+    createBook(paper, buildPages(data));
+    tilt(paper, paper.querySelector('[data-book]'), paper.querySelector('[data-shadow]'));
     renderPlain(data);
   } catch (err) {
     console.error('Could not load content.json', err);

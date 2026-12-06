@@ -21,7 +21,7 @@ All copy lives in `public/content.json`, labeled Fall 2026:
 2. [x] `public/content.json` with placeholder entries for everything listed.
 3. [x] Newspaper page layouts from content.json: masthead, contents, a page per category.
 4. [x] 3D page turns with a curved lift and shading while it turns.
-5. [ ] Cursor tilt with spring physics, soft cast shadows, paper grain.
+5. [x] Cursor tilt with spring physics, soft cast shadows, paper grain.
 6. [x] Plain-text view and a Skip intro button that jumps straight to the newspaper.
 7. [ ] Scroll story shell: placeholder rectangles per scene + GSAP ScrollTrigger, to test the flow before art.
 8. [ ] Swap in real art layers one scene at a time, with parallax. (Hillside scene already drawn: `src/art/hillside.js`.)

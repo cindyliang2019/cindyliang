@@ -9,6 +9,7 @@
   --muted: #666;
   --headline: 'Oswald', 'Arial Narrow', sans-serif;
   --serif: 'Source Serif 4', Georgia, serif;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.3  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 *,
@@ -90,7 +91,7 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.3  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-image: var(--grain);
   mix-blend-mode: multiply;
   opacity: 0.4;
 }
@@ -148,6 +149,20 @@ a:focus-visible {
   outline: none;
 }
 
+.desk {
+  position: relative;
+}
+
+.book-shadow {
+  position: absolute;
+  inset: 3% 2% -1% 2%;
+  background: rgb(55 40 25 / 0.34);
+  filter: blur(26px);
+  border-radius: 10px;
+  transform: translate3d(0, 18px, 0);
+  pointer-events: none;
+}
+
 .book {
   position: relative;
   width: min(1100px, 94vw);
@@ -165,6 +180,8 @@ a:focus-visible {
   z-index: 5;
   pointer-events: none;
   transform-style: preserve-3d;
+  /* Flatten depth so the page doesn't loom at the viewer as it turns */
+  transform: scale3d(1, 1, 0.45);
 }
 
 .strip {
@@ -184,7 +201,7 @@ a:focus-visible {
 
 .strip-back {
   transform: rotateY(180deg);
-  background: #fbfaf6;
+  background: #fbfaf6 var(--grain);
 }
 
 .strip-shade {
@@ -213,9 +230,18 @@ a:focus-visible {
   background: var(--paper);
   color: var(--ink);
   padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 3.5vw, 2.75rem);
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.08),
-    0 18px 40px -12px rgb(0 0 0 / 0.3);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+}
+
+/* Paper grain on every page */
+.page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--grain);
+  mix-blend-mode: multiply;
+  opacity: 0.22;
 }
 
 .page[hidden] {
