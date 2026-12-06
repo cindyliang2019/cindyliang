@@ -23,12 +23,16 @@ All copy lives in `public/content.json`, labeled Fall 2026:
 4. [x] 3D page turns with a curved lift and shading while it turns.
 5. [x] Cursor tilt with spring physics, soft cast shadows, paper grain.
 6. [x] Plain-text view and a Skip intro button that jumps straight to the newspaper.
-7. [ ] Scroll story shell: placeholder rectangles per scene + GSAP ScrollTrigger, to test the flow before art.
+7. [~] Scroll story: a Three.js stage (`src/intro/stage.js`) moves a camera through painted depth layers as you scroll. Hillside scene done; add more scenes to the same stage.
 8. [ ] Swap in real art layers one scene at a time, with parallax. (Hillside scene already drawn: `src/art/hillside.js`.)
 9. [ ] Animate the balloon, the paper drop, the follow-and-zoom into the porch, then crossfade into the newspaper.
 10. [ ] Dog and robin reactions, margin flowers and bread, optimize images, test on mobile.
 
-Art is drawn in code as SVG with watercolor filters (`src/art/kit.js`) and shown as `<img>` layers.
+Art is drawn in code as SVG with watercolor filters (`src/art/kit.js`). Each scene is split into depth layers that the Three.js intro places as cards in 3D space; reduced motion or no WebGL falls back to the flat stacked layers.
+The newspaper is a vertical magazine page (US letter proportions, full height on phones).
+Three.js loads from jsDelivr via an import map in `index.html` until Node is installed; then `npm install` and remove the map.
+
+References: different.ai (layered illustration, camera pushes through depth on scroll) and Creative Intelligence 2026 on Awwwards (each chapter opens a world you fly into).
 
 ## Rules
 - Always keep a **Skip intro** button.

@@ -1,22 +1,26 @@
 // Loads content.json and renders it twice: as the newspaper and as plain text.
-import { hillside } from './art/hillside.js';
-import { svgToImg } from './art/kit.js';
+import { supports3D, createStage, renderFlat } from './intro/stage.js';
 import { el, paragraphs, linkList, commentaryTitle } from './dom.js';
 import { buildPages } from './paper/pages.js';
 import { createBook } from './paper/book.js';
 import { tilt } from './paper/tilt.js';
 
-function renderIntro() {
-  const scene = document.querySelector('[data-scene="hillside"]');
-  const { sky, land } = hillside();
-  const skyImg = svgToImg(sky);
-  const landImg = svgToImg(
-    land,
-    'Watercolor illustration of a hillside neighborhood with colorful cottages under a blue summer sky.',
-  );
-  skyImg.className = 'layer';
-  landImg.className = 'layer';
-  scene.prepend(skyImg, landImg);
+async function renderIntro() {
+  const section = document.getElementById('intro');
+  const stage = section.querySelector('[data-stage]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !supports3D()) {
+    renderFlat(stage);
+    return;
+  }
+  section.classList.add('is-3d');
+  try {
+    await createStage(section, stage);
+  } catch (err) {
+    console.error('3D intro failed, showing the flat picture', err);
+    section.classList.remove('is-3d');
+    renderFlat(stage);
+  }
 }
 
 function renderPlain(data) {
