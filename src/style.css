@@ -62,29 +62,78 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
-/* ---------- Intro (placeholder) ---------- */
+/* ---------- Intro ---------- */
 #intro {
   height: 100vh;
   height: 100svh;
-  background: linear-gradient(var(--sky) 0%, #6fb0d8 60%, var(--green) 60%);
 }
 
-.intro-scene {
+.scene {
+  position: relative;
   height: 100%;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  color: #fff;
+  overflow: hidden;
+  /* Shown until the art loads */
+  background: linear-gradient(var(--sky) 0%, #7fbbe0 60%, #5a9c42 60%);
 }
 
-.intro-caption {
-  font: 700 clamp(2rem, 6vw, 4rem) / 1.1 var(--headline);
+.scene .layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Paper grain laid over painted scenes */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.3  0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+}
+
+.intro-title {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fffdf6;
+  text-shadow: 0 2px 14px rgb(10 50 90 / 0.35);
+}
+
+.intro-title p {
   margin: 0;
-  text-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+}
+
+.intro-name {
+  font: 700 clamp(3rem, 11vw, 8rem) / 1 var(--headline);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0.25rem 0 !important;
+}
+
+.intro-kicker {
+  font: 500 clamp(0.75rem, 1.6vw, 1rem) / 1.2 var(--headline);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
 }
 
 .intro-hint {
-  font-style: italic;
+  position: absolute;
+  bottom: 1.25rem;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font: 500 0.8rem/1 var(--headline);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #fffdf6;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.4);
 }
 
 /* ---------- Newspaper ---------- */

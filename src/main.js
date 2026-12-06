@@ -1,4 +1,19 @@
 // Loads content.json and renders it twice: as the newspaper and as plain text.
+import { hillside } from './art/hillside.js';
+import { svgToImg } from './art/kit.js';
+
+function renderIntro() {
+  const scene = document.querySelector('[data-scene="hillside"]');
+  const { sky, land } = hillside();
+  const skyImg = svgToImg(sky);
+  const landImg = svgToImg(
+    land,
+    'Watercolor illustration of a hillside neighborhood with colorful cottages under a blue summer sky.',
+  );
+  skyImg.className = 'layer';
+  landImg.className = 'layer';
+  scene.prepend(skyImg, landImg);
+}
 
 const DRAFT = '[Draft: add this text in content.json]';
 
@@ -122,6 +137,7 @@ function setupSkip() {
 }
 
 async function init() {
+  renderIntro();
   setupSkip();
   setupPlainToggle();
   try {
