@@ -3,7 +3,15 @@
 // Lily pads and lotus crowd the outer rims; the middle stays open water with
 // koi drifting through it, so text can sit on top. Original art, drawn in code.
 
-import { rng } from './kit.js';
+// Seeded random numbers, so the painting comes out the same every time.
+function rng(seed) {
+  return function () {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 export const PW = 3400; // spread width
 export const PH = 2200; // spread height

@@ -11,10 +11,8 @@
       href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
     />
     <link rel="stylesheet" href="/src/style.css" />
-    <!-- Three.js from a CDN until Node is installed; then `npm install` and remove this map. -->
-    <script type="importmap">
-      { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js" } }
-    </script>
+    <link rel="preload" href="/intro/poster-1600.jpg" as="image" media="(min-width: 900px)" />
+    <link rel="preload" href="/intro/poster-960.jpg" as="image" media="(max-width: 899px)" />
   </head>
   <body>
     <nav class="controls" aria-label="Page options">
@@ -24,7 +22,7 @@
 
     <!-- 1. Storybook intro -->
     <section id="intro" aria-label="Intro">
-      <div class="stage grain" data-stage>
+      <div class="stage" data-stage>
         <div class="intro-title">
           <p class="intro-kicker">The Campanile · Fall 2026</p>
           <p class="intro-name">Cindy Liang</p>

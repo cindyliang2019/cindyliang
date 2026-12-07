@@ -1,27 +1,21 @@
 // Loads content.json and renders it twice: as the newspaper and as plain text.
-import { supports3D, createStage, renderFlat } from './intro/stage.js';
+import { supportsFilm, createFilm, renderStill } from './intro/film.js';
 import { el, paragraphs, linkList, commentaryTitle } from './dom.js';
 import { buildPages } from './paper/pages.js';
 import { createBook } from './paper/book.js';
 import { tilt } from './paper/tilt.js';
 import { paintSpreads } from './paper/art.js';
 
-async function renderIntro() {
+function renderIntro() {
   const section = document.getElementById('intro');
   const stage = section.querySelector('[data-stage]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !supports3D()) {
-    renderFlat(stage);
+  if (reduce || !supportsFilm()) {
+    renderStill(stage);
     return;
   }
-  section.classList.add('is-3d');
-  try {
-    await createStage(section, stage);
-  } catch (err) {
-    console.error('3D intro failed, showing the flat picture', err);
-    section.classList.remove('is-3d');
-    renderFlat(stage);
-  }
+  section.classList.add('is-film');
+  createFilm(section, stage);
 }
 
 function renderPlain(data) {

@@ -23,14 +23,13 @@ All copy lives in `public/content.json`, labeled Fall 2026:
 4. [x] 3D page turns with a curved lift and shading while it turns.
 5. [x] Cursor tilt with spring physics, soft cast shadows, paper grain.
 6. [x] Plain-text view and a Skip intro button that jumps straight to the newspaper.
-7. [~] Scroll story: a Three.js stage (`src/intro/stage.js`) moves a camera through painted depth layers as you scroll. Hillside scene done; add more scenes to the same stage.
-8. [ ] Swap in real art layers one scene at a time, with parallax. (Hillside scene already drawn: `src/art/hillside.js`.)
-9. [ ] Animate the balloon, the paper drop, the follow-and-zoom into the porch, then crossfade into the newspaper.
+7. [x] Scroll story is Cindy's own animated film (`public/intro/film-1600.mp4`, `film-960.mp4`, posters). `src/intro/film.js` scrubs it with scroll.
+8. [x] On narrow screens the crop slides to follow the balloon.
+9. [x] After the landing, the camera zooms into the newspaper on the porch, then crossfades into the magazine.
 10. [ ] Dog and robin reactions, margin flowers and bread, optimize images, test on mobile.
 
-Art is drawn in code as SVG with watercolor filters (`src/art/kit.js`). Spreads can carry a full-bleed painting split at the spine (`src/paper/art.js` lists them; pages 8–9 use the koi pond from `src/art/pond.js`), with light type over dark art. Each scene is split into depth layers that the Three.js intro places as cards in 3D space; reduced motion or no WebGL falls back to the flat stacked layers.
+Spread art is drawn in code as SVG with watercolor filters. Spreads can carry a full-bleed painting split at the spine (`src/paper/art.js` lists them; pages 8–9 use the koi pond from `src/art/pond.js`), with light type over dark art. Reduced motion shows the film's first frame as a still. The film is encoded with a keyframe every few frames so scrubbing stays smooth; re-encode the same way if it changes.
 The newspaper is a vertical magazine (US letter pages). Screens at least 660px wide and 560px tall show open two-page spreads (cover alone, then 2–3, 4–5…); phones show one page. Pages turn by drag/swipe too, with a dog-eared corner that unfolds as the page lifts.
-Three.js loads from jsDelivr via an import map in `index.html` until Node is installed; then `npm install` and remove the map.
 
 References: different.ai (layered illustration, camera pushes through depth on scroll) and Creative Intelligence 2026 on Awwwards (each chapter opens a world you fly into).
 
