@@ -5,70 +5,22 @@
 // On phones (one page at a time) each page still shows its own half.
 
 import { pondSpread, PW, PH } from '../art/pond.js';
-import { breadTrio, breadRoll, breadPair, garden, palsHat, palsPaper } from '../art/decor.js';
 
 // Which spreads get a painting, by page number (left page, right page).
 const SPREAD_ART = [{ pages: [8, 9], paint: pondSpread, tone: 'dark' }];
 
-// Single-page decorations, one motif per page, by page number.
-//   band:   a strip along the foot of the page (garden borders)
-//   corner: a spot illustration in a bottom corner; `width` is a share of the page width
-const PAGE_DECOR = {
-  2: { paint: breadTrio, place: 'corner', side: 'right', width: 0.46 },
-  3: { paint: () => garden(3, { roses: true }), place: 'band' },
-  4: { paint: palsHat, place: 'corner', side: 'right', width: 0.3 },
-  5: { paint: () => garden(7, { sunflowers: true, roses: false }), place: 'band' },
-  6: { paint: breadRoll, place: 'corner', side: 'right', width: 0.34 },
-  7: { paint: () => garden(12, { roses: true }), place: 'band' },
-  10: { paint: palsPaper, place: 'corner', side: 'right', width: 0.36 },
-  11: { paint: () => garden(21, { sunflowers: true, roses: true }), place: 'band' },
-  12: { paint: breadPair, place: 'corner', side: 'right', width: 0.46 },
-  13: { paint: palsHat, place: 'corner', side: 'right', width: 0.3 },
-};
-
-async function rasterize(svg, w = PW, h = PH, width = Math.min(screen.width, screen.height) < 700 ? 1600 : 2600) {
+async function rasterize(svg) {
   const img = new Image();
   img.src = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   await img.decode();
   URL.revokeObjectURL(img.src);
+  const small = Math.min(screen.width, screen.height) < 700;
   const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = Math.round((width * h) / w);
+  canvas.width = small ? 1600 : 2600;
+  canvas.height = Math.round((canvas.width * PH) / PW);
   canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
   const blob = await new Promise((r) => canvas.toBlob(r, 'image/webp', 0.86));
   return URL.createObjectURL(blob);
-}
-
-// Draw each decoration once (the same piece can sit on several pages).
-const cache = new Map();
-function decorImage(paint) {
-  if (!cache.has(paint)) {
-    const { svg, w, h } = paint();
-    cache.set(paint, rasterize(svg, w, h, Math.min(1400, w)).then((url) => ({ url, ratio: h / w })));
-  }
-  return cache.get(paint);
-}
-
-export async function decoratePages(pages) {
-  await Promise.all(
-    Object.entries(PAGE_DECOR).map(async ([number, d]) => {
-      const page = pages[number - 1];
-      if (!page) return;
-      const { url, ratio } = await decorImage(d.paint);
-      const art = document.createElement('div');
-      art.className = `page-decor decor-${d.place}`;
-      art.setAttribute('aria-hidden', 'true');
-      art.style.backgroundImage = `url(${url})`;
-      const width = d.place === 'band' ? 1 : d.width;
-      art.style.width = `${width * 100}%`;
-      art.style.aspectRatio = String(1 / ratio);
-      if (d.place === 'corner') art.style[d.side] = '4%';
-      page.prepend(art);
-      // Leave room below the text so the words never run over the picture.
-      page.style.setProperty('--decor-room', `${width * ratio * 100 * (d.place === 'band' ? 0.82 : 0.92)}cqi`);
-      page.classList.add('has-decor');
-    }),
-  );
 }
 
 export async function paintSpreads(pages) {

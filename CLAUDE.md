@@ -28,7 +28,7 @@ All copy lives in `public/content.json`, labeled Fall 2026:
 9. [ ] Animate the balloon, the paper drop, the follow-and-zoom into the porch, then crossfade into the newspaper.
 10. [ ] Dog and robin reactions, margin flowers and bread, optimize images, test on mobile.
 
-Art is drawn in code as SVG with watercolor filters (`src/art/kit.js`). Spreads can carry a full-bleed painting split at the spine (`src/paper/art.js` lists them; pages 8–9 use the koi pond from `src/art/pond.js`), with light type over dark art. Single pages get one small motif each from `src/art/decor.js` (bread, painterly garden borders, the Westie with the robin), listed in `PAGE_DECOR` in `src/paper/art.js`; text keeps clear of them. Each scene is split into depth layers that the Three.js intro places as cards in 3D space; reduced motion or no WebGL falls back to the flat stacked layers.
+Art is drawn in code as SVG with watercolor filters (`src/art/kit.js`). Spreads can carry a full-bleed painting split at the spine (`src/paper/art.js` lists them; pages 8–9 use the koi pond from `src/art/pond.js`), with light type over dark art. Each scene is split into depth layers that the Three.js intro places as cards in 3D space; reduced motion or no WebGL falls back to the flat stacked layers.
 The newspaper is a vertical magazine (US letter pages). Screens at least 660px wide and 560px tall show open two-page spreads (cover alone, then 2–3, 4–5…); phones show one page. Pages turn by drag/swipe too, with a dog-eared corner that unfolds as the page lifts.
 Three.js loads from jsDelivr via an import map in `index.html` until Node is installed; then `npm install` and remove the map.
 
