@@ -130,8 +130,9 @@ a:focus-visible {
   left: 0;
   right: 0;
   text-align: center;
-  color: #fffdf6;
-  text-shadow: 0 2px 14px rgb(10 50 90 / 0.35);
+  /* Dark teal from the pond palette; a soft cream glow keeps it clear over clouds */
+  color: #164c50;
+  text-shadow: 0 0 18px rgb(255 253 246 / 0.7), 0 0 4px rgb(255 253 246 / 0.5);
 }
 
 .intro-title p {
