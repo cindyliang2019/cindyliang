@@ -5,6 +5,7 @@
   --orange: #e8833a;
   --ink: #111;
   --paper: #fff;
+  --newsprint: #e9d9c7; /* matches the newspaper on the porch at the end of the film */
   --rule: #222;
   --muted: #666;
   --headline: 'Oswald', 'Arial Narrow', sans-serif;
@@ -373,8 +374,8 @@ a:focus-visible {
 .dog-ear::after {
   clip-path: polygon(7% 7%, 100% 0, 0 100%); /* tip lifts a little off the page */
   background:
-    linear-gradient(135deg, #fbfaf6 0%, #f1eee6 32%, #dcd7ca 50%),
-    var(--paper);
+    linear-gradient(135deg, #efe2d2 0%, #e4d3bf 32%, #cdbba5 50%),
+    var(--newsprint);
 }
 .leaf {
   position: absolute;
@@ -403,7 +404,7 @@ a:focus-visible {
 
 .strip-back {
   transform: rotateY(180deg);
-  background: #fbfaf6 var(--grain);
+  background: var(--newsprint) var(--grain);
 }
 
 .strip-shade {
@@ -429,8 +430,9 @@ a:focus-visible {
   inset: 0;
   display: flex;
   flex-direction: column;
-  background: var(--paper);
+  background: var(--newsprint);
   color: var(--ink);
+  --muted: #5c5146; /* warm grey that stays readable on newsprint */
   padding: clamp(1rem, 6cqi, 2.5rem) clamp(1rem, 7cqi, 2.75rem);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
   container-type: inline-size;
