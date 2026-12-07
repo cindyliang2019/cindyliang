@@ -7,7 +7,7 @@
 import { pondSpread, PW, PH } from '../art/pond.js';
 
 // Which spreads get a painting, by page number (left page, right page).
-const SPREAD_ART = [{ pages: [8, 9], paint: pondSpread, tone: 'light' }];
+const SPREAD_ART = [{ pages: [8, 9], paint: pondSpread, tone: 'dark' }];
 
 async function rasterize(svg) {
   const img = new Image();
