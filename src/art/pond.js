@@ -161,14 +161,31 @@ const KOI = {
   tancho: { body: '#fbf7f0', spots: [], fin: '#fff6ee', crown: '#e33a1e' },
 };
 
+// A closed, smooth curve through the points (Catmull-Rom as Bezier curves).
+function smoothPath(pts) {
+  const n = pts.length;
+  const P = (i) => pts[(i + n) % n];
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 0; i < n; i++) {
+    const [p0, p1, p2, p3] = [P(i - 1), P(i), P(i + 1), P(i + 2)];
+    d += ` C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+  }
+  return d + 'Z';
+}
+
 // A koi from above. (x, y) is the head, `angle` the heading in degrees,
 // `bend` curls the body (negative bends the other way).
 function koi(x, y, len, angle, bend, kind, rand) {
   const c = KOI[kind];
-  const W = len * 0.27;
-  const N = 18;
+  const W = len * 0.33; // plump, rounded body
+  const N = 22;
   const spine = (t) => ({ x: -t * len, y: bend * t * t * len });
-  const width = (t) => (t < 0.18 ? W * (0.55 + 2.5 * t) : W * Math.max(0.12, 1 - (t - 0.18) * 1.1)) / 2;
+  // Round nose, widest just behind the head, easing into the tail.
+  const width = (t) => {
+    const half = W / 2;
+    if (t < 0.24) return half * Math.sqrt(Math.max(0, 1 - ((0.24 - t) / 0.24) ** 2));
+    return half * Math.max(0.14, 1 - 0.86 * ((t - 0.24) / 0.58) ** 1.7);
+  };
   const left = [];
   const right = [];
   for (let i = 0; i <= N; i++) {
@@ -178,16 +195,17 @@ function koi(x, y, len, angle, bend, kind, rand) {
     right.push([p.x, p.y + width(t)]);
   }
   const head = spine(0);
-  const outline = `M${f(head.x + W * 0.12)} ${f(head.y)} ` +
-    left.map(([px, py]) => `L${f(px)} ${f(py)}`).join(' ') + ' ' +
-    right.reverse().map(([px, py]) => `L${f(px)} ${f(py)}`).join(' ') + ' Z';
+  const outline = smoothPath([...left, ...right.slice().reverse()]);
 
-  const tb = spine(0.82);
-  const te = spine(1.05);
-  const tw = W * 0.7;
-  const tail = `M${f(tb.x)} ${f(tb.y)} C${f(te.x + len * 0.05)} ${f(te.y - tw * 0.3)} ${f(te.x - len * 0.02)} ${f(te.y - tw * 0.9)} ${f(te.x - len * 0.08)} ${f(te.y - tw)} C${f(te.x)} ${f(te.y - tw * 0.3)} ${f(te.x)} ${f(te.y + tw * 0.3)} ${f(te.x - len * 0.08)} ${f(te.y + tw)} C${f(te.x - len * 0.02)} ${f(te.y + tw * 0.9)} ${f(te.x + len * 0.05)} ${f(te.y + tw * 0.3)} ${f(tb.x)} ${f(tb.y)}Z`;
-  const pf = spine(0.22);
-  const fin = (side) => `M${f(pf.x)} ${f(pf.y + side * W * 0.4)} q${f(-len * 0.1)} ${f(side * W * 0.9)} ${f(-len * 0.2)} ${f(side * W * 0.75)} q${f(len * 0.06)} ${f(-side * W * 0.35)} ${f(len * 0.2)} ${f(-side * W * 0.75)}Z`;
+  const tb = spine(0.8);
+  const te = spine(1.04);
+  const tw = W * 0.62;
+  // Two soft, rounded tail lobes.
+  const lobe = (side) => `M${f(tb.x)} ${f(tb.y + side * W * 0.05)} C${f(tb.x - len * 0.08)} ${f(tb.y + side * tw * 0.5)} ${f(te.x - len * 0.02)} ${f(te.y + side * tw * 1.15)} ${f(te.x - len * 0.09)} ${f(te.y + side * tw * 0.75)} C${f(te.x - len * 0.13)} ${f(te.y + side * tw * 0.35)} ${f(te.x - len * 0.04)} ${f(te.y + side * tw * 0.05)} ${f(tb.x - len * 0.02)} ${f(tb.y)}Z`;
+  const tail = lobe(-1) + ' ' + lobe(1);
+  const pf = spine(0.24);
+  // Rounded paddle-shaped pectoral fins.
+  const fin = (side) => `M${f(pf.x)} ${f(pf.y + side * W * 0.38)} C${f(pf.x - len * 0.02)} ${f(pf.y + side * W * 1.05)} ${f(pf.x - len * 0.2)} ${f(pf.y + side * W * 1.1)} ${f(pf.x - len * 0.17)} ${f(pf.y + side * W * 0.62)} C${f(pf.x - len * 0.14)} ${f(pf.y + side * W * 0.42)} ${f(pf.x - len * 0.06)} ${f(pf.y + side * W * 0.36)} ${f(pf.x)} ${f(pf.y + side * W * 0.38)}Z`;
   const df = spine(0.45);
 
   const clip = id('koi');
@@ -213,7 +231,7 @@ function koi(x, y, len, angle, bend, kind, rand) {
   // Shading along the flanks, light along the back.
   s += `<path d="M${f(head.x)} ${f(head.y)} ${left.map(([px, py]) => `L${f(px)} ${f(py)}`).join(' ')}" stroke="#7a4a30" stroke-width="${f(W * 0.18)}" fill="none" opacity="0.12"/>`;
   s += `<path d="M${f(head.x)} ${f(head.y)} L${f(df.x)} ${f(df.y)} L${f(spine(0.75).x)} ${f(spine(0.75).y)}" stroke="#fff" stroke-width="${f(W * 0.08)}" opacity="0.3" fill="none" stroke-linecap="round"/></g>`;
-  s += `<circle cx="${f(-len * 0.05)}" cy="${f(head.y - W * 0.3)}" r="${f(Math.max(2, W * 0.06))}" fill="#1a1a1a"/><circle cx="${f(-len * 0.05)}" cy="${f(head.y + W * 0.3)}" r="${f(Math.max(2, W * 0.06))}" fill="#1a1a1a"/>`;
+  s += `<circle cx="${f(-len * 0.08)}" cy="${f(head.y - W * 0.26)}" r="${f(Math.max(2, W * 0.055))}" fill="#1a1a1a"/><circle cx="${f(-len * 0.08)}" cy="${f(head.y + W * 0.26)}" r="${f(Math.max(2, W * 0.055))}" fill="#1a1a1a"/>`;
   s += `</g></g>`;
   // Ripple rings where it just broke the surface.
   if (rand() < 0.35) {
