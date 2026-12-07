@@ -604,6 +604,20 @@ body.plain-mode #skip-intro {
 }
 
 /* ---------- Mobile ---------- */
+/* Short screens (phones turned sideways): a wide page that scrolls inside,
+   instead of a tiny page shrunk to fit the height. */
+@media (max-height: 559px) {
+  .book {
+    width: min(94vw, 36rem);
+    aspect-ratio: auto;
+    height: calc(100svh - 7rem);
+  }
+
+  #paper {
+    padding-top: 3.25rem;
+  }
+}
+
 @media (max-width: 760px) {
   /* Phones: a tall page that fills the screen */
   .book {

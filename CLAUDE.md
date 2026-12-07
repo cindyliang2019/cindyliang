@@ -29,7 +29,7 @@ All copy lives in `public/content.json`, labeled Fall 2026:
 10. [ ] Dog and robin reactions, margin flowers and bread, optimize images, test on mobile.
 
 Art is drawn in code as SVG with watercolor filters (`src/art/kit.js`). Each scene is split into depth layers that the Three.js intro places as cards in 3D space; reduced motion or no WebGL falls back to the flat stacked layers.
-The newspaper is a vertical magazine (US letter pages). Screens 600px and wider show open two-page spreads (cover alone, then 2–3, 4–5…); phones show one page. Pages turn by drag/swipe too, with a dog-eared corner that unfolds as the page lifts.
+The newspaper is a vertical magazine (US letter pages). Screens at least 660px wide and 560px tall show open two-page spreads (cover alone, then 2–3, 4–5…); phones show one page. Pages turn by drag/swipe too, with a dog-eared corner that unfolds as the page lifts.
 Three.js loads from jsDelivr via an import map in `index.html` until Node is installed; then `npm install` and remove the map.
 
 References: different.ai (layered illustration, camera pushes through depth on scroll) and Creative Intelligence 2026 on Awwwards (each chapter opens a world you fly into).

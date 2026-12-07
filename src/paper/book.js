@@ -12,7 +12,8 @@
 import { flip, createLeaf, animateLeaf } from './flip.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const wide = matchMedia('(min-width: 600px)'); // anything wider than a phone opens as spreads
+// Spreads wherever two readable pages fit side by side (not phones, not phones turned sideways).
+const wide = matchMedia('(min-width: 660px) and (min-height: 560px)');
 
 const EDGE = 0.15; // share of a page's width that works as a grab handle
 const PEEK = 0.08; // how far the corner lifts when hovered
