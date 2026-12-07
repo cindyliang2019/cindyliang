@@ -249,6 +249,83 @@ a:focus-visible {
   left: 51%;
 }
 
+/* ---------- Painted spreads ---------- */
+/* A painting split across two pages. Each page holds the whole painting,
+   two pages wide, and shows its own half. On pages of other shapes (phones)
+   it crops rather than squashes, keeping the outer rim in view. */
+.page.has-art {
+  overflow: hidden;
+}
+
+.page-art {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.art-right > .page-art {
+  left: -100%;
+}
+
+.has-art > .folio,
+.has-art > .page-body {
+  position: relative;
+  z-index: 2;
+}
+
+/* Keep the words in the open water, clear of the lily pads on the rim. */
+.page.has-art {
+  padding: 15cqi 15cqi 14cqi;
+}
+
+.is-spread .page.has-art.art-left {
+  padding-left: 17cqi;
+  padding-right: 9cqi;
+}
+
+.is-spread .page.has-art.art-right {
+  padding-left: 9cqi;
+  padding-right: 17cqi;
+}
+
+/* The text column is narrower here, so headlines step down a size. */
+.has-art .headline {
+  font-size: clamp(1.4rem, 7cqi, 2.75rem);
+}
+
+/* Light type on dark water */
+.page.art-dark {
+  --ink: #fbf7ee;
+  --rule: rgb(251 247 238 / 0.75);
+  --muted: #cde8e2;
+  color: var(--ink);
+}
+
+.art-dark > .folio,
+.art-dark > .page-body {
+  text-shadow: 0 1px 8px rgb(2 25 35 / 0.6);
+}
+
+.art-dark .page-body {
+  scrollbar-color: rgb(255 255 255 / 0.35) transparent;
+}
+
+/* The fold at the spine, over the painting */
+.is-spread .page.has-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent 88%, rgb(0 0 0 / 0.3));
+}
+
+.is-spread .page.has-art.art-right::before {
+  background: linear-gradient(to left, transparent 88%, rgb(0 0 0 / 0.3));
+}
+
 /* ---------- Page turn ---------- */
 
 /* Dog-eared corner: the bottom-right corner folded over onto the page,
@@ -504,6 +581,7 @@ a:focus-visible {
   font: 700 clamp(1.75rem, 9cqi, 3.25rem) / 1 var(--headline);
   text-transform: uppercase;
   margin: 0 0 0.5rem;
+  overflow-wrap: break-word; /* a very long word wraps instead of running off the page */
 }
 
 .front-lead .headline {

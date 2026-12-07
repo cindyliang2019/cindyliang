@@ -105,6 +105,7 @@ export function createBook(root, pages) {
   }
 
   async function go(index) {
+    dropPeek(); // a corner lifted by hovering shouldn't block a click or key
     index = clamp(index, 0, n - 1);
     const from = openingOf(current);
     const to = openingOf(index);
@@ -176,13 +177,26 @@ export function createBook(root, pages) {
     requestAnimationFrame(follow);
   }
 
+  // Put a hover-lifted corner straight back down, without animating.
+  function dropPeek() {
+    if (!g || g.dragging || (g.settling && !g.peek)) return;
+    g.aborted = true;
+    g.leaf.remove();
+    g = null;
+    show(shown(openingOf(current)));
+    stack.classList.remove('is-turning');
+    idle();
+  }
+
   // Let go: finish the turn or drop the sheet back.
   async function release(complete) {
     const s = g;
     s.settling = true;
+    s.peek = !s.dragging && !complete; // just a hover lift falling back
     stack.classList.remove('is-grabbing');
     const end = complete === (s.dir > 0) ? 1 : 0;
     await animateLeaf(s.leaf, s.p, end, 220 + 600 * Math.abs(end - s.p), easeOut);
+    if (s.aborted) return;
     s.leaf.remove();
     setVisible(complete ? firstOf(openingOf(current) + s.dir) : current);
     g = null;

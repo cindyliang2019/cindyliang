@@ -4,6 +4,7 @@ import { el, paragraphs, linkList, commentaryTitle } from './dom.js';
 import { buildPages } from './paper/pages.js';
 import { createBook } from './paper/book.js';
 import { tilt } from './paper/tilt.js';
+import { paintSpreads } from './paper/art.js';
 
 async function renderIntro() {
   const section = document.getElementById('intro');
@@ -75,7 +76,9 @@ async function init() {
     const res = await fetch('/content.json');
     const data = await res.json();
     const paper = document.getElementById('paper');
-    createBook(paper, buildPages(data));
+    const pages = buildPages(data);
+    createBook(paper, pages);
+    paintSpreads(pages).catch((err) => console.error('Could not paint spread art', err));
     tilt(paper, paper.querySelector('[data-book]'), paper.querySelector('[data-shadow]'));
     renderPlain(data);
   } catch (err) {
