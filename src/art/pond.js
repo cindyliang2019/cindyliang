@@ -43,20 +43,20 @@ const FILTERS = `
 </filter>
 <filter id="ptex" x="0" y="0" width="${PW}" height="${PH}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
   <feTurbulence type="fractalNoise" baseFrequency="0.004 0.007" numOctaves="5" seed="31"/>
-  <feColorMatrix type="matrix" values="0 0 0 0 0.75  0 0 0 0 0.95  0 0 0 0 0.95  0.7 0 0 0 -0.32"/>
+  <feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.93  0 0 0 0 0.84  0.6 0 0 0 -0.3"/>
 </filter>`;
 
 // ---------- Water ----------
 function water(rand) {
   const grad = `
   <radialGradient id="pwater" cx="0.5" cy="0.5" r="0.75">
-    <stop offset="0" stop-color="#2f8f96"/>
-    <stop offset="0.45" stop-color="#1f6f82"/>
-    <stop offset="1" stop-color="#0c3348"/>
+    <stop offset="0" stop-color="#a9c4a8"/>
+    <stop offset="0.5" stop-color="#87a98e"/>
+    <stop offset="1" stop-color="#4f9680"/>
   </radialGradient>`;
   let s = `<rect width="${PW}" height="${PH}" fill="url(#pwater)"/>`;
   // Big loose washes of teal, blue and green pigment.
-  const tones = ['#3a9ea0', '#165a73', '#2a7f7a', '#0f4560', '#4fb0a6', '#1c6b6e'];
+  const tones = ['#87a98e', '#4f9680', '#9dbb9f', '#358576', '#b4cdb0', '#6fa08a'];
   let washes = '';
   for (let i = 0; i < 90; i++) {
     const x = rand() * PW;
@@ -65,7 +65,7 @@ function water(rand) {
   }
   s += `<g filter="url(#pblot)">${washes}</g>`;
   // A soft pool of light in the middle, where the text will sit.
-  s += `<ellipse cx="${SPINE}" cy="${PH * 0.5}" rx="${PW * 0.32}" ry="${PH * 0.3}" fill="#5fc0b8" opacity="0.22" filter="url(#pblur)"/>`;
+  s += `<ellipse cx="${SPINE}" cy="${PH * 0.5}" rx="${PW * 0.32}" ry="${PH * 0.3}" fill="#e4ecd6" opacity="0.45" filter="url(#pblur)"/>`;
   s += `<rect width="${PW}" height="${PH}" filter="url(#ptex)"/>`;
   // Faint light ripples on the surface.
   let rip = '';
@@ -73,7 +73,7 @@ function water(rand) {
     const x = 400 + rand() * (PW - 800);
     const y = 300 + rand() * (PH - 600);
     const w = 60 + rand() * 160;
-    rip += `<path d="M${f(x)} ${f(y)} q${f(w / 2)} ${f(-8 - rand() * 10)} ${f(w)} 0" stroke="#bfeee6" stroke-width="${f(2 + rand() * 2)}" fill="none" opacity="${f(0.12 + rand() * 0.15)}" stroke-linecap="round"/>`;
+    rip += `<path d="M${f(x)} ${f(y)} q${f(w / 2)} ${f(-8 - rand() * 10)} ${f(w)} 0" stroke="#f2e8d5" stroke-width="${f(2 + rand() * 2)}" fill="none" opacity="${f(0.12 + rand() * 0.15)}" stroke-linecap="round"/>`;
   }
   s += `<g filter="url(#pblot)">${rip}</g>`;
   return { defs: grad, body: s };
@@ -81,10 +81,10 @@ function water(rand) {
 
 // ---------- Lily pads ----------
 const PAD_TONES = [
-  ['#1f5e3c', '#3f8f4a', '#9fcf55'],
-  ['#245f48', '#3b8a62', '#86c27a'],
-  ['#2d6b33', '#5a9e3c', '#c2df62'],
-  ['#1b5244', '#2f7a5c', '#73b37a'],
+  ['#6c8352', '#929f54', '#c4cb7c'],
+  ['#516f4a', '#8a9a58', '#aab45a'],
+  ['#6c8352', '#aab45a', '#d3d690'],
+  ['#5d7a4e', '#929f54', '#b9c070'],
 ];
 
 function lilyPad(cx, cy, r, rand) {
@@ -99,13 +99,13 @@ function lilyPad(cx, cy, r, rand) {
 
   let s = '';
   // Shadow on the water.
-  s += `<ellipse cx="${f(cx + r * 0.08)}" cy="${f(cy + r * 0.12)}" rx="${f(r * 1.02)}" ry="${f(r * 0.98)}" fill="#062230" opacity="0.4" filter="url(#pblur)"/>`;
+  s += `<ellipse cx="${f(cx + r * 0.08)}" cy="${f(cy + r * 0.12)}" rx="${f(r * 1.02)}" ry="${f(r * 0.98)}" fill="#164c50" opacity="0.22" filter="url(#pblur)"/>`;
   // Pad body with mottled pigment.
   let mottle = '';
   for (let i = 0; i < 16; i++) {
     const a = rand() * Math.PI * 2;
     const d = rand() * r * 0.85;
-    const c = [dark, light, mid, light, '#d7ea6a', dark][i % 6];
+    const c = [dark, light, mid, light, '#d3d690', dark][i % 6];
     mottle += `<ellipse cx="${f(cx + Math.cos(a) * d)}" cy="${f(cy + Math.sin(a) * d)}" rx="${f(r * (0.15 + rand() * 0.3))}" ry="${f(r * (0.12 + rand() * 0.25))}" fill="${c}" opacity="${f(0.3 + rand() * 0.4)}" transform="rotate(${f(rand() * 180)} ${f(cx + Math.cos(a) * d)} ${f(cy + Math.sin(a) * d)})"/>`;
   }
   let veins = '';
@@ -128,7 +128,7 @@ function lilyPad(cx, cy, r, rand) {
       const dr = Math.max(5, r * (0.03 + rand() * 0.03));
       const x = cx + Math.cos(a) * d;
       const y = cy + Math.sin(a) * d;
-      s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(dr)}" fill="#e8fbf2" opacity="0.55"/><circle cx="${f(x - dr * 0.3)}" cy="${f(y - dr * 0.3)}" r="${f(dr * 0.35)}" fill="#fff" opacity="0.9"/>`;
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(dr)}" fill="#f5f1e2" opacity="0.6"/><circle cx="${f(x - dr * 0.3)}" cy="${f(y - dr * 0.3)}" r="${f(dr * 0.35)}" fill="#fff" opacity="0.9"/>`;
     }
   }
   return s;
@@ -136,11 +136,11 @@ function lilyPad(cx, cy, r, rand) {
 
 // ---------- Lotus ----------
 function lotus(cx, cy, r, rand) {
-  let s = `<ellipse cx="${f(cx + 6)}" cy="${f(cy + 10)}" rx="${f(r)}" ry="${f(r * 0.95)}" fill="#062230" opacity="0.35" filter="url(#pblur)"/>`;
+  let s = `<ellipse cx="${f(cx + 6)}" cy="${f(cy + 10)}" rx="${f(r)}" ry="${f(r * 0.95)}" fill="#164c50" opacity="0.2" filter="url(#pblur)"/>`;
   const rings = [
-    { n: 9, len: 1, w: 0.36, fill: '#f6c9d3', tip: '#e98aa3' },
-    { n: 8, len: 0.78, w: 0.32, fill: '#f9d9e0', tip: '#ef9db2' },
-    { n: 6, len: 0.52, w: 0.28, fill: '#fde8ec', tip: '#f2aec0' },
+    { n: 9, len: 1, w: 0.36, fill: '#e9b7b7', tip: '#e5a0a5' },
+    { n: 8, len: 0.78, w: 0.32, fill: '#f3d5d4', tip: '#e9b7b7' },
+    { n: 6, len: 0.52, w: 0.28, fill: '#f9ebe6', tip: '#f3d5d4' },
   ];
   rings.forEach((ring, k) => {
     const off = rand() * 360;
@@ -149,10 +149,10 @@ function lotus(cx, cy, r, rand) {
       const g = id('pet');
       s += `<linearGradient id="${g}" x1="0" y1="0" x2="1" y2="0"><stop offset="0.2" stop-color="${ring.fill}"/><stop offset="1" stop-color="${ring.tip}"/></linearGradient>`;
       const L = r * ring.len;
-      s += `<path d="M0 0 C${f(L * 0.3)} ${f(-L * ring.w)} ${f(L * 0.8)} ${f(-L * ring.w * 0.8)} ${f(L)} 0 C${f(L * 0.8)} ${f(L * ring.w * 0.8)} ${f(L * 0.3)} ${f(L * ring.w)} 0 0Z" fill="url(#${g})" stroke="#d77b93" stroke-width="1.5" stroke-opacity="0.4" transform="translate(${f(cx)} ${f(cy)}) rotate(${f(a + k * 12)})"/>`;
+      s += `<path d="M0 0 C${f(L * 0.3)} ${f(-L * ring.w)} ${f(L * 0.8)} ${f(-L * ring.w * 0.8)} ${f(L)} 0 C${f(L * 0.8)} ${f(L * ring.w * 0.8)} ${f(L * 0.3)} ${f(L * ring.w)} 0 0Z" fill="url(#${g})" stroke="#d58b92" stroke-width="1.5" stroke-opacity="0.4" transform="translate(${f(cx)} ${f(cy)}) rotate(${f(a + k * 12)})"/>`;
     }
   });
-  s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r * 0.2)}" fill="#f2c443"/>`;
+  s += `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r * 0.2)}" fill="#e5c44a"/>`;
   for (let i = 0; i < 7; i++) {
     const a = (i / 7) * Math.PI * 2;
     s += `<circle cx="${f(cx + Math.cos(a) * r * 0.1)}" cy="${f(cy + Math.sin(a) * r * 0.1)}" r="${f(r * 0.025)}" fill="#b98a1c"/>`;
@@ -162,11 +162,11 @@ function lotus(cx, cy, r, rand) {
 
 // ---------- Koi ----------
 const KOI = {
-  kohaku: { body: '#fbf6ee', spots: ['#e2421f', '#ee5a24'], fin: '#fff3e8' },
-  showa: { body: '#f8f1e7', spots: ['#e2421f', '#1b1d22', '#e2421f'], fin: '#fbeee2' },
-  ogon: { body: '#f0a828', spots: ['#f7c84a'], fin: '#f6c35a' },
-  orange: { body: '#ef6a1f', spots: ['#f59a3c'], fin: '#f2843a' },
-  tancho: { body: '#fbf7f0', spots: [], fin: '#fff6ee', crown: '#e33a1e' },
+  kohaku: { body: '#f2e8d5', spots: ['#c94f35', '#e58a4c'], fin: '#f8f1e4' },
+  showa: { body: '#f2e8d5', spots: ['#c94f35', '#334f37', '#c94f35'], fin: '#f8f1e4' },
+  ogon: { body: '#e8b83d', spots: ['#f2d77a'], fin: '#efc962' },
+  orange: { body: '#e58a4c', spots: ['#e8b83d'], fin: '#eba06a' },
+  tancho: { body: '#f5eedf', spots: [], fin: '#faf4e8', crown: '#c94f35' },
 };
 
 // A closed, smooth curve through the points (Catmull-Rom as Bezier curves).
@@ -227,7 +227,7 @@ function koi(x, y, len, angle, bend, kind, rand) {
 
   let s = `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(angle)})">`;
   // Shadow on the pond floor, offset and soft.
-  s += `<g transform="translate(${f(len * 0.06)} ${f(len * 0.09)})" opacity="0.35" filter="url(#pblur)"><path d="${outline}" fill="#041a26"/><path d="${tail}" fill="#041a26"/></g>`;
+  s += `<g transform="translate(${f(len * 0.06)} ${f(len * 0.09)})" opacity="0.22" filter="url(#pblur)"><path d="${outline}" fill="#164c50"/><path d="${tail}" fill="#164c50"/></g>`;
   s += `<g filter="url(#pfish)">`;
   const tg = id('tail');
   s += `<linearGradient id="${tg}" gradientUnits="userSpaceOnUse" x1="${f(tb.x)}" y1="0" x2="${f(te.x - len * 0.08)}" y2="0"><stop offset="0" stop-color="${c.spots[0] && kind !== 'ogon' ? c.spots[0] : c.fin}" stop-opacity="0.95"/><stop offset="0.35" stop-color="${c.fin}" stop-opacity="0.95"/><stop offset="1" stop-color="${c.fin}" stop-opacity="0.55"/></linearGradient>`;
@@ -243,7 +243,7 @@ function koi(x, y, len, angle, bend, kind, rand) {
   s += `</g></g>`;
   // Ripple rings where it just broke the surface.
   if (rand() < 0.35) {
-    s += `<g opacity="0.25" fill="none" stroke="#d8fff4" stroke-width="3"><ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(len * 0.25)}" ry="${f(len * 0.17)}"/><ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(len * 0.4)}" ry="${f(len * 0.28)}" opacity="0.6"/></g>`;
+    s += `<g opacity="0.25" fill="none" stroke="#f5f1e2" stroke-width="3"><ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(len * 0.25)}" ry="${f(len * 0.17)}"/><ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(len * 0.4)}" ry="${f(len * 0.28)}" opacity="0.6"/></g>`;
   }
   return s;
 }

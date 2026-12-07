@@ -28,7 +28,7 @@ All copy lives in `public/content.json`, labeled Fall 2026:
 9. [x] After the landing, the camera zooms into the newspaper on the porch, then crossfades into the magazine.
 10. [ ] Dog and robin reactions, margin flowers and bread, optimize images, test on mobile.
 
-Spread art is drawn in code as SVG with watercolor filters. Spreads can carry a full-bleed painting split at the spine (`src/paper/art.js` lists them; pages 8–9 use the koi pond from `src/art/pond.js`), with light type over dark art. Reduced motion shows the film's first frame as a still. The film is encoded with a keyframe every few frames so scrubbing stays smooth; re-encode the same way if it changes.
+Spread art is drawn in code as SVG with watercolor filters. Spreads can carry a full-bleed painting split at the spine (`src/paper/art.js` lists them; pages 8–9 use the koi pond from `src/art/pond.js`), with type colored to suit the art (pages 8–9: dark teal type on light water). Reduced motion shows the film's first frame as a still. The film is encoded with a keyframe every few frames so scrubbing stays smooth; re-encode the same way if it changes.
 The newspaper is a vertical magazine (US letter pages). Screens at least 660px wide and 560px tall show open two-page spreads (cover alone, then 2–3, 4–5…); phones show one page. Pages turn by drag/swipe too, with a dog-eared corner that unfolds as the page lifts.
 
 References: different.ai (layered illustration, camera pushes through depth on scroll) and Creative Intelligence 2026 on Awwwards (each chapter opens a world you fly into).
