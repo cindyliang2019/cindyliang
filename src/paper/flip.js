@@ -18,8 +18,9 @@ function div(className) {
   return d;
 }
 
-// Turns `page` from progress `from` to `to` (0 = flat on the right, 1 = turned over to the left).
-export function flip(stack, page, { from, to, scrollTop = 0, duration = 900 }) {
+// Builds the turning copy of `page`. Returns render(p) to pose it
+// (0 = flat on the right, 1 = turned over to the left) and remove().
+export function createLeaf(stack, page, scrollTop = 0) {
   const W = stack.clientWidth;
   const H = stack.clientHeight;
   const sw = W / STRIPS;
@@ -82,23 +83,37 @@ export function flip(stack, page, { from, to, scrollTop = 0, duration = 900 }) {
     });
 
     // Shadow the leaf throws onto the page underneath, just past its edge.
-    const strength = Math.sin(p * Math.PI) * 0.35;
+    const strength = Math.min(0.35, Math.sin(p * Math.PI) * 1.2);
     under.style.background = `linear-gradient(to right, transparent ${edge - 1}px, rgb(0 0 0 / ${strength}) ${edge}px, transparent ${edge + 140}px)`;
   }
 
+  return {
+    render,
+    remove() {
+      leaf.remove();
+      under.remove();
+    },
+  };
+}
+
+// Animates a leaf from progress `from` to `to`.
+export function animateLeaf(leaf, from, to, duration = 900, easing = ease) {
   return new Promise((resolve) => {
     const start = performance.now();
     function frame(now) {
       const t = Math.min(1, (now - start) / duration);
-      render(from + (to - from) * ease(t));
+      leaf.render(from + (to - from) * easing(t));
       if (t < 1) requestAnimationFrame(frame);
-      else {
-        leaf.remove();
-        under.remove();
-        resolve();
-      }
+      else resolve();
     }
-    render(from);
+    leaf.render(from);
     requestAnimationFrame(frame);
   });
+}
+
+// Turns `page` from progress `from` to `to` in one go (buttons, keys, links).
+export async function flip(stack, page, { from, to, scrollTop = 0, duration = 900 }) {
+  const leaf = createLeaf(stack, page, scrollTop);
+  await animateLeaf(leaf, from, to, duration);
+  leaf.remove();
 }

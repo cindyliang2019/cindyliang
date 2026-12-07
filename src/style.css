@@ -203,6 +203,17 @@ a:focus-visible {
   perspective: 4800px;
   perspective-origin: 50% 40%;
   transform-style: preserve-3d;
+  touch-action: pan-y; /* vertical swipes scroll; sideways swipes turn the page */
+}
+
+.book.can-grab,
+.book.is-turning {
+  cursor: grab;
+  user-select: none;
+}
+
+.book.is-grabbing {
+  cursor: grabbing;
 }
 
 /* ---------- Page turn ---------- */
