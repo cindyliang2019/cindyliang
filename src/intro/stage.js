@@ -105,6 +105,7 @@ export async function createStage(section, stage) {
   function layout() {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
+    if (!w || !h) return; // hidden or mid-resize: keep the last layout
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
@@ -200,7 +201,7 @@ export async function createStage(section, stage) {
     mouse.x += (mouse.tx - mouse.x) * (1 - Math.exp(-dt * 3));
     mouse.y += (mouse.ty - mouse.y) * (1 - Math.exp(-dt * 3));
 
-    const t = curveT(progress);
+    const t = curveT(clamp01(progress) || 0); // never hand the curve a bad value
     posCurve.getPoint(t, camera.position);
     lookCurve.getPoint(t, look);
     camera.position.x += mouse.x * 0.35;
