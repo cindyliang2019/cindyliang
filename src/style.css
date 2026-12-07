@@ -229,6 +229,7 @@ a:focus-visible {
   aspect-ratio: 1;
   cursor: pointer;
   filter: drop-shadow(-1.5px -1.5px 2px rgb(40 30 20 / 0.22));
+  transform-origin: 100% 100%; /* unfolds into the corner */
 }
 
 .dog-ear::before,

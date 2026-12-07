@@ -55,12 +55,16 @@ export function createLeaf(stack, page, scrollTop = 0) {
   }
 
   stack.append(under, leaf);
+  const ears = leaf.querySelectorAll('.dog-ear');
   for (const s of strips) if (s.body) s.body.scrollTop = scrollTop;
 
   const frontShade = (a) => (1 - Math.cos(a * DEG)) * 0.28;
   const backShadeOf = (a) => (1 + Math.cos(a * DEG)) * 0.28;
 
   function render(p) {
+    // The dog-ear unfolds as the page starts to lift, so the page turns flat.
+    const fold = Math.max(0, 1 - p / 0.15);
+    for (const ear of ears) ear.style.transform = `scale(${fold})`;
     const base = -180 * p;
     const per = (Math.sin(p * Math.PI) * MAX_BEND) / (STRIPS - 1);
     const totals = strips.map((_, k) => base - per * k);
