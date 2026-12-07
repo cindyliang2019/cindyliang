@@ -85,6 +85,15 @@ a:focus-visible {
 #intro.is-3d .stage {
   position: sticky;
   top: 0;
+  z-index: 1;
+}
+
+/* The magazine tucks under the scene's last screen, so the scene fades
+   straight into it instead of leaving an empty screen in between. */
+#intro.is-3d + #paper {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100svh;
 }
 
 .stage-canvas {
@@ -98,15 +107,6 @@ a:focus-visible {
 
 .stage-canvas.is-ready {
   opacity: 1;
-}
-
-.intro-fade {
-  position: absolute;
-  inset: 0;
-  background: var(--cream);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 2;
 }
 
 .stage .layer {

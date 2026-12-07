@@ -184,7 +184,6 @@ export async function createStage(section, stage) {
 
   const title = stage.querySelector('.intro-title');
   const hint = stage.querySelector('.intro-hint');
-  const fade = stage.querySelector('.intro-fade');
   const drifters = cards.filter((c) => c.layer.name.startsWith('clouds'));
 
   // ---- Render loop (only while the intro is on screen) ----
@@ -215,9 +214,14 @@ export async function createStage(section, stage) {
     title.style.opacity = 1 - smooth(0, 0.1, progress);
     title.style.transform = `translateY(${-progress * 300}px)`;
     hint.style.opacity = 1 - smooth(0, 0.04, progress);
-    fade.style.opacity = smooth(0.9, 1, progress);
 
-    renderer.render(scene, camera);
+    // Crossfade: the magazine waits right underneath the last frame of the scene.
+    const shown = 1 - smooth(0.86, 1, progress);
+    stage.style.opacity = shown;
+    stage.style.pointerEvents = shown < 0.5 ? 'none' : '';
+    stage.style.visibility = shown < 0.01 ? 'hidden' : '';
+
+    if (shown >= 0.01) renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
 
