@@ -216,6 +216,38 @@ a:focus-visible {
   cursor: grabbing;
 }
 
+/* ---------- Open spreads (wide screens) ---------- */
+/* Two pages side by side, like an open magazine. */
+.is-spread .book {
+  width: min(96vw, calc((100svh - 8.5rem) * 0.773 * 2), 1400px);
+  aspect-ratio: 34 / 22;
+}
+
+.is-spread .page.is-left {
+  right: 50%;
+  /* the paper darkens into the fold at the spine */
+  background-image: linear-gradient(to right, transparent 86%, rgb(60 45 30 / 0.05) 94%, rgb(60 45 30 / 0.16));
+}
+
+.is-spread .page.is-right {
+  left: 50%;
+  background-image: linear-gradient(to left, transparent 86%, rgb(60 45 30 / 0.05) 94%, rgb(60 45 30 / 0.16));
+}
+
+/* Only the outer corner is dog-eared. */
+.is-spread .page.is-left .dog-ear {
+  display: none;
+}
+
+/* The closed cover sits on the right half; its shadow follows it. */
+.book-shadow {
+  transition: left 0.6s ease;
+}
+
+.is-spread.on-cover .book-shadow {
+  left: 51%;
+}
+
 /* ---------- Page turn ---------- */
 
 /* Dog-eared corner: the bottom-right corner folded over onto the page,

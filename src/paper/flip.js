@@ -18,10 +18,21 @@ function div(className) {
   return d;
 }
 
-// Builds the turning copy of `page`. Returns render(p) to pose it
+// A copy of `page` shown inside a strip, shifted so the strip shows its slice.
+function sliceOf(page, offset, W, H) {
+  const copy = page.cloneNode(true);
+  copy.hidden = false;
+  copy.classList.add('page-copy');
+  Object.assign(copy.style, { left: `${offset}px`, width: `${W}px`, height: `${H}px` });
+  return copy;
+}
+
+// Builds the turning sheet: `page` on its front and, optionally, `back` on its
+// reverse (the left page of the next spread). In a spread the sheet sits on
+// the right half and turns over the spine. Returns render(p) to pose it
 // (0 = flat on the right, 1 = turned over to the left) and remove().
-export function createLeaf(stack, page, scrollTop = 0) {
-  const W = stack.clientWidth;
+export function createLeaf(stack, page, { scrollTop = 0, back = null, spread = false } = {}) {
+  const W = spread ? stack.clientWidth / 2 : stack.clientWidth;
   const H = stack.clientHeight;
   const sw = W / STRIPS;
 
@@ -29,6 +40,7 @@ export function createLeaf(stack, page, scrollTop = 0) {
   leaf.setAttribute('aria-hidden', 'true');
   leaf.inert = true;
   const under = div('leaf-shadow');
+  if (spread) leaf.style.left = under.style.left = `${W}px`;
 
   const strips = [];
   let parent = leaf;
@@ -37,18 +49,17 @@ export function createLeaf(stack, page, scrollTop = 0) {
     Object.assign(strip.style, { left: `${k ? sw : 0}px`, width: `${sw + 1}px`, height: `${H}px` }); // +1px hides seams
 
     const face = div('strip-face');
-    const copy = page.cloneNode(true);
-    copy.hidden = false;
-    copy.classList.add('page-copy');
-    Object.assign(copy.style, { left: `${-k * sw}px`, width: `${W}px`, height: `${H}px` });
+    const copy = sliceOf(page, -k * sw, W, H);
     const shade = div('strip-shade');
     face.append(copy, shade);
 
-    const back = div('strip-back');
+    // The reverse is mirrored, so strip k shows the back page's slice counted from the right.
+    const rear = div('strip-back');
+    if (back) rear.append(sliceOf(back, -(STRIPS - 1 - k) * sw, W, H));
     const backShade = div('strip-shade');
-    back.append(backShade);
+    rear.append(backShade);
 
-    strip.append(face, back);
+    strip.append(face, rear);
     parent.append(strip);
     parent = strip;
     strips.push({ strip, shade, backShade, body: copy.querySelector('.page-body') });
@@ -57,6 +68,7 @@ export function createLeaf(stack, page, scrollTop = 0) {
   stack.append(under, leaf);
   const ears = leaf.querySelectorAll('.dog-ear');
   for (const s of strips) if (s.body) s.body.scrollTop = scrollTop;
+  for (const b of leaf.querySelectorAll('.strip-back .page-body')) b.scrollTop = 0;
 
   const frontShade = (a) => (1 - Math.cos(a * DEG)) * 0.28;
   const backShadeOf = (a) => (1 + Math.cos(a * DEG)) * 0.28;
@@ -116,8 +128,8 @@ export function animateLeaf(leaf, from, to, duration = 900, easing = ease) {
 }
 
 // Turns `page` from progress `from` to `to` in one go (buttons, keys, links).
-export async function flip(stack, page, { from, to, scrollTop = 0, duration = 900 }) {
-  const leaf = createLeaf(stack, page, scrollTop);
+export async function flip(stack, page, { from, to, duration = 900, ...sheet }) {
+  const leaf = createLeaf(stack, page, sheet);
   await animateLeaf(leaf, from, to, duration);
   leaf.remove();
 }
