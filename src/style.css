@@ -220,6 +220,7 @@ a:focus-visible {
 /* Two pages side by side, like an open magazine. */
 .is-spread .book {
   width: min(96vw, calc((100svh - 8.5rem) * 0.773 * 2), 1400px);
+  height: auto; /* keep magazine proportions, even where the phone layout would stretch it */
   aspect-ratio: 34 / 22;
 }
 
