@@ -275,19 +275,34 @@ a:focus-visible {
   z-index: 2;
 }
 
-/* Keep the words in the open water, clear of the lily pads on the rim. */
+/* Keep the words in the open water, clear of the lily pads on the rim.
+   The margins sit on the page's children so they're measured against the
+   page's own width (a page's own padding would be measured against the window). */
 .page.has-art {
-  padding: 15cqi 15cqi 14cqi;
+  padding: 0;
 }
 
-.is-spread .page.has-art.art-left {
-  padding-left: 17cqi;
-  padding-right: 9cqi;
+.has-art > .folio,
+.has-art > .page-body {
+  margin-inline: 15cqi;
 }
 
-.is-spread .page.has-art.art-right {
-  padding-left: 9cqi;
-  padding-right: 17cqi;
+.has-art > .folio {
+  margin-top: 20cqi;
+}
+
+.has-art > .page-body {
+  margin-bottom: 17cqi;
+}
+
+.is-spread .art-left > .folio,
+.is-spread .art-left > .page-body {
+  margin-inline: 18cqi 8cqi;
+}
+
+.is-spread .art-right > .folio,
+.is-spread .art-right > .page-body {
+  margin-inline: 8cqi 18cqi;
 }
 
 /* The text column is narrower here, so headlines step down a size. */
