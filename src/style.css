@@ -217,6 +217,42 @@ a:focus-visible {
 }
 
 /* ---------- Page turn ---------- */
+
+/* Dog-eared corner: the bottom-right corner folded over onto the page,
+   showing the desk where it used to be. */
+.dog-ear {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: clamp(2rem, 10cqi, 4rem);
+  aspect-ratio: 1;
+  cursor: pointer;
+  filter: drop-shadow(-1.5px -1.5px 2px rgb(40 30 20 / 0.22));
+}
+
+.dog-ear::before,
+.dog-ear::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* The desk, showing where the corner used to be */
+.dog-ear::before {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(135deg, rgb(70 50 30 / 0.2) 50%, rgb(70 50 30 / 0.05) 68%, transparent 85%),
+    var(--cream);
+}
+
+/* The folded flap: the back of the paper, a little shaded toward the crease */
+.dog-ear::after {
+  clip-path: polygon(7% 7%, 100% 0, 0 100%); /* tip lifts a little off the page */
+  background:
+    linear-gradient(135deg, #fbfaf6 0%, #f1eee6 32%, #dcd7ca 50%),
+    var(--paper);
+}
 .leaf {
   position: absolute;
   inset: 0;

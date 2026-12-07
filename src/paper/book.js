@@ -23,6 +23,15 @@ export function createBook(root, pages) {
 
   stack.append(...pages);
 
+  // A dog-eared corner on every page but the last: a cue that it turns.
+  // It lives inside the page, so it rides along with the page as it flips.
+  for (const page of pages.slice(0, -1)) {
+    const ear = document.createElement('div');
+    ear.className = 'dog-ear';
+    ear.setAttribute('aria-hidden', 'true');
+    page.append(ear);
+  }
+
   const show = (index) => pages.forEach((p, i) => (p.hidden = i !== index));
   const bodyOf = (i) => pages[i].querySelector('.page-body');
 
@@ -65,6 +74,7 @@ export function createBook(root, pages) {
   stack.addEventListener('click', (e) => {
     const target = e.target.closest('[data-goto]');
     if (target) go(Number(target.dataset.goto) - 1);
+    else if (e.target.closest('.dog-ear')) go(current + 1); // a tap on the corner
   });
 
   // ---- Turning by hand ----
