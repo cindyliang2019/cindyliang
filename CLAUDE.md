@@ -4,7 +4,7 @@ Due **Dec 17, 2026, 1:40 p.m.** Custom code allowed. Vite + vanilla JS + GSAP.
 
 ## Experience
 1. **Scroll-driven storybook intro:** hillside neighborhood with clouds → top-down koi lake with lily pads → yellow hot air balloon carrying a Westie (sage gingham bandana) and a robin (flat cap), basket full of newspapers and bread → papers drop → follow one down onto a porch → zoom in → crossfade into the newspaper.
-2. **3D flippable newspaper** that holds all content: newsprint pages (#e9d9c7, matching the paper on the porch in the film), black type, condensed bold headlines, serif body, cast shadows, paper grain, 3D page turns, cursor tilt with spring physics. Small watercolor flowers and bread in the margins, like a nature magazine: tasteful, not busy.
+2. **3D flippable newspaper** that holds all content: newsprint pages (#f3eade, a lighter wash of the paper on the porch in the film), black type, condensed bold headlines, serif body, cast shadows, paper grain, 3D page turns, cursor tilt with spring physics. Small watercolor flowers and bread in the margins, like a nature magazine: tasteful, not busy.
 
 ## Art direction
 Soft gouache/watercolor, paper grain, saturated blue sky, lush greens, cream, orange accent. The Westie and the robin react to the cursor (head tilt, tail wag). `inspo/` holds reference images only: they set the mood. Never copy them into the site; all art must be original.

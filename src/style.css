@@ -5,7 +5,7 @@
   --orange: #e8833a;
   --ink: #111;
   --paper: #fff;
-  --newsprint: #e9d9c7; /* matches the newspaper on the porch at the end of the film */
+  --newsprint: #f3eade; /* a lighter wash of the newspaper on the porch at the end of the film (#e9d9c7) */
   --rule: #222;
   --muted: #666;
   --headline: 'Oswald', 'Arial Narrow', sans-serif;
@@ -374,7 +374,7 @@ a:focus-visible {
 .dog-ear::after {
   clip-path: polygon(7% 7%, 100% 0, 0 100%); /* tip lifts a little off the page */
   background:
-    linear-gradient(135deg, #efe2d2 0%, #e4d3bf 32%, #cdbba5 50%),
+    linear-gradient(135deg, #f7f0e6 0%, #ede2d3 32%, #d8cab7 50%),
     var(--newsprint);
 }
 .leaf {
