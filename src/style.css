@@ -249,6 +249,45 @@ a:focus-visible {
   left: 51%;
 }
 
+/* ---------- Page decorations ---------- */
+/* One small painting per page: bread, a garden border, or the dog and robin. */
+.page-decor {
+  position: absolute;
+  bottom: 0;
+  z-index: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  pointer-events: none;
+}
+
+.decor-band {
+  left: 0;
+}
+
+.decor-corner {
+  bottom: 3%;
+}
+
+/* One page at a time: every page has a dog-ear, so keep clear of it. */
+#paper:not(.is-spread) .decor-corner {
+  right: 13% !important;
+}
+
+.has-decor > .folio,
+.has-decor > .page-body {
+  position: relative;
+  z-index: 1;
+}
+
+.has-decor > .page-body {
+  margin-bottom: var(--decor-room);
+}
+
+.page.has-decor {
+  overflow: hidden;
+}
+
 /* ---------- Painted spreads ---------- */
 /* A painting split across two pages. Each page holds the whole painting,
    two pages wide, and shows its own half. On pages of other shapes (phones)
