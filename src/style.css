@@ -683,7 +683,12 @@ a:focus-visible {
 }
 
 .photo-row .photo-large img {
-  max-height: 40cqi; /* on roomy pages, fill the column */
+  max-height: 29cqi; /* on roomy pages, fill the column */
+}
+
+/* A whole photo under a row shares the page with it */
+.photo-row + .photo-whole img {
+  max-height: 33cqi;
 }
 
 .photo-row figcaption {
