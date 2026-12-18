@@ -25,7 +25,6 @@ function article(data, { kicker, headline, deck, body }) {
     el('p', { className: 'kicker', textContent: kicker }),
     el('h2', { className: 'headline', textContent: headline }),
     deck ? el('p', { className: 'deck', textContent: deck }) : null,
-    el('p', { className: 'byline', textContent: `By ${data.name} · ${data.term}` }),
     el('div', { className: 'columns' }, paragraphs(body)),
   ]);
 }

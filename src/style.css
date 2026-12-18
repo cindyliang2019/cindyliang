@@ -602,19 +602,14 @@ a:focus-visible {
   font-size: clamp(1.5rem, 6cqi, 2.25rem);
 }
 
+/* Inside pages: a little room between the headline and the story */
+.article > .headline {
+  margin-bottom: 1.1rem;
+}
+
 .deck {
   font-style: italic;
   font-size: 1.15rem;
-}
-
-.byline {
-  font: 600 0.8rem/1 var(--headline);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
-  padding: 0.45rem 0;
-  margin-bottom: 1rem !important;
 }
 
 .columns {
