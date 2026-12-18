@@ -30,9 +30,9 @@ function renderPlain(data) {
     ...paragraphs(data.leadershipReflection.body),
     el('h2', { textContent: `JEA Category Commentaries (${data.term})` }),
     ...data.commentaries.flatMap((c) => [
-      el('h3', { textContent: `${c.category}: ${commentaryTitle(c)}` }),
+      c.continued ? null : el('h3', { textContent: `${c.category}: ${commentaryTitle(c)}` }),
       ...paragraphs(c.body),
-    ]),
+    ].filter(Boolean)),
   );
 }
 

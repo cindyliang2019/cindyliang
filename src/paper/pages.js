@@ -45,8 +45,9 @@ export function buildPages(data) {
     ...data.commentaries.map((c) => ({
       label: c.category,
       headline: commentaryTitle(c),
-      kicker: `JEA Category: ${c.category} · ${data.term}`,
+      kicker: c.continued ? `${c.category} · Continued` : `JEA Category: ${c.category} · ${data.term}`,
       body: c.body,
+      continued: c.continued,
     })),
   ];
 
@@ -55,7 +56,10 @@ export function buildPages(data) {
 
   inside.forEach((item, i) => {
     const number = i + 2;
-    contents.push({ number, label: item.label });
+    // A section that runs onto a second page is listed once, as "6–7".
+    const prev = contents[contents.length - 1];
+    if (item.continued && prev) prev.number = `${prev.number}–${number}`;
+    else contents.push({ number, label: item.label });
     pages.push(
       page(data, number, item.label, [
         article(data, {
@@ -96,7 +100,7 @@ export function buildPages(data) {
           'ol',
           {},
           contents.map(({ number, label }) =>
-            el('li', {}, el('button', { type: 'button', 'data-goto': number }, [
+            el('li', {}, el('button', { type: 'button', 'data-goto': parseInt(number, 10) }, [
               el('span', { className: 'toc-label', textContent: label }),
               el('span', { className: 'toc-dots', 'aria-hidden': 'true' }),
               el('span', { className: 'toc-page', textContent: number }),
