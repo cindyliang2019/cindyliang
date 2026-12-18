@@ -608,7 +608,7 @@ a:focus-visible {
 }
 
 .about > p {
-  font-size: clamp(0.75rem, 2.45cqi, 0.95rem);
+  font-size: clamp(0.66rem, 2.25cqi, 0.88rem);
   line-height: 1.5;
 }
 
@@ -621,8 +621,8 @@ a:focus-visible {
   columns: 14rem;
   column-gap: 2rem;
   column-rule: 1px solid #ddd;
-  /* Magazine-size body type: scales with the page, about 13px on a laptop */
-  font-size: clamp(0.75rem, 2.45cqi, 0.95rem);
+  /* Magazine-size body type: scales with the page, about 11px on a laptop */
+  font-size: clamp(0.66rem, 2.25cqi, 0.88rem);
   line-height: 1.5;
   text-align: justify;
   hyphens: auto;
@@ -648,8 +648,9 @@ a:focus-visible {
 }
 
 .photo figcaption {
-  margin-top: 0.45rem;
-  font: italic 0.8rem/1.4 var(--serif);
+  margin-top: 0.35rem;
+  /* Captions run well under the body size, like a magazine's */
+  font: italic clamp(0.56rem, 1.8cqi, 0.7rem) / 1.35 var(--serif);
   color: var(--muted);
 }
 
@@ -661,7 +662,6 @@ a:focus-visible {
 }
 
 .photo-inset figcaption {
-  font-size: 0.72rem;
   text-align: left;
 }
 
