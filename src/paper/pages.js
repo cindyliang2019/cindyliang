@@ -6,8 +6,8 @@ import { el, paragraphs, firstWords, linkList, commentaryTitle } from '../dom.js
 
 function folio(data, number) {
   return el('header', { className: 'folio' }, [
-    el('span', { textContent: data.publication }),
-    el('span', { textContent: `${data.name} · ${data.term}` }),
+    el('span', { textContent: data.name }),
+    el('span', { textContent: data.term }),
     el('span', { textContent: `Page ${number}` }),
   ]);
 }

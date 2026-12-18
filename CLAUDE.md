@@ -1,4 +1,4 @@
-# Cindy Liang — Journalism Portfolio (The Campanile, Fall 2026)
+# Cindy Liang — Journalism Portfolio (The Campanile, Semester 1 2026)
 
 Due **Dec 17, 2026, 1:40 p.m.** Custom code allowed. Vite + vanilla JS + GSAP.
 
@@ -10,7 +10,7 @@ Due **Dec 17, 2026, 1:40 p.m.** Custom code allowed. Vite + vanilla JS + GSAP.
 Soft gouache/watercolor, paper grain, saturated blue sky, lush greens, cream, orange accent. The Westie and the robin react to the cursor (head tilt, tail wag). `inspo/` holds reference images only: they set the mood. Never copy them into the site; all art must be original.
 
 ## Content
-All copy lives in `public/content.json`, labeled Fall 2026:
+All copy lives in `public/content.json`, labeled Sem. 1 2026 (Semester 1):
 - 9 JEA category commentaries, ~100 words each (at least 5 required, **including Editing and Leadership & Team Building**)
 - 500-word reflection
 - 300–500-word leadership reflection
