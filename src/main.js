@@ -34,6 +34,7 @@ function renderPlain(data) {
       : []),
     el('h2', { textContent: `${data.leadershipReflection.title} (${data.term})` }),
     ...paragraphs(data.leadershipReflection.body),
+    ...(data.leadershipReflection.continued ? paragraphs(data.leadershipReflection.continued.body) : []),
     el('h2', { textContent: `JEA Category Commentaries (${data.term})` }),
     ...data.commentaries.flatMap((c) => [
       c.continued ? null : el('h3', { textContent: `${c.category}: ${commentaryTitle(c)}` }),

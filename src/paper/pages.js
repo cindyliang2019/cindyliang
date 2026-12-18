@@ -34,25 +34,23 @@ function article(data, { kicker, headline, deck, body, photos }) {
   ]);
 }
 
+// A reflection is one page, or two when it has a "continued" part.
+function reflection(data, r) {
+  const first = { label: r.title, kicker: data.term, body: r.body, photos: r.photos };
+  if (!r.continued) return [first];
+  return [first, {
+    label: r.title,
+    kicker: `${data.term} · Continued`,
+    body: r.continued.body,
+    photos: r.continued.photos,
+    continued: true,
+  }];
+}
+
 export function buildPages(data) {
   // Inside pages first, so the front page's contents can list them.
   const inside = [
-    {
-      label: data.reflection.title,
-      kicker: data.term,
-      body: data.reflection.body,
-      photos: data.reflection.photos,
-    },
-    // A long reflection can run onto a second page.
-    ...(data.reflection.continued
-      ? [{
-          label: data.reflection.title,
-          kicker: `${data.term} · Continued`,
-          body: data.reflection.continued.body,
-          photos: data.reflection.continued.photos,
-          continued: true,
-        }]
-      : []),
+    ...reflection(data, data.reflection),
     ...data.commentaries.map((c) => ({
       label: c.category,
       headline: commentaryTitle(c),
@@ -61,12 +59,8 @@ export function buildPages(data) {
       photos: c.photos,
       continued: c.continued,
     })),
-    // Last, so the two-page sections keep their spreads and it faces About the Author.
-    {
-      label: data.leadershipReflection.title,
-      kicker: data.term,
-      body: data.leadershipReflection.body,
-    },
+    // Last, so the two-page sections keep their spreads.
+    ...reflection(data, data.leadershipReflection),
   ];
 
   const pages = [];
