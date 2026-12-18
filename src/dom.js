@@ -42,13 +42,14 @@ export function linkList(data) {
   );
 }
 
-function figure({ src, alt, caption, inset, whole, tall, large, beside }) {
+function figure({ src, alt, caption, inset, whole, tall, large, small, beside }) {
   const className = [
     'photo',
     inset && 'photo-inset',
     tall && 'photo-tall',
     whole && 'photo-whole',
     large && 'photo-large',
+    small && 'photo-small',
     beside && 'photo-beside',
   ]
     .filter(Boolean)

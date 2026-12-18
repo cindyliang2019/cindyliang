@@ -702,6 +702,11 @@ a:focus-visible {
   max-height: 33cqi;
 }
 
+/* A whole photo a little shorter, for a page with less room */
+.photo-whole.photo-small img {
+  max-height: 44cqi;
+}
+
 .photo-row figcaption {
   text-align: center;
 }

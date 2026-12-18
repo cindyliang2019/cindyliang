@@ -56,7 +56,8 @@
           "src": "/photos/campanile-staff.jpg",
           "alt": "Selfie of the Campanile adviser in a Viking helmet with about two dozen smiling staff members on a sunny rooftop.",
           "caption": "The Campanile staff.",
-          "inset": true
+          "whole": true,
+          "small": true
         }
       ]
     },
