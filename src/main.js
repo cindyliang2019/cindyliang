@@ -3,6 +3,7 @@ import { supportsFilm, createFilm, renderStill } from './intro/film.js';
 import { el, paragraphs, linkList, commentaryTitle, figures } from './dom.js';
 import { buildPages } from './paper/pages.js';
 import { createBook } from './paper/book.js';
+import { enableLightbox } from './paper/lightbox.js';
 import { tilt } from './paper/tilt.js';
 import { paintSpreads } from './paper/art.js';
 
@@ -74,6 +75,7 @@ async function init() {
     const paper = document.getElementById('paper');
     const pages = buildPages(data);
     createBook(paper, pages);
+    enableLightbox(paper);
     paintSpreads(pages).catch((err) => console.error('Could not paint spread art', err));
     tilt(paper, paper.querySelector('[data-book]'), paper.querySelector('[data-shadow]'));
     renderPlain(data);

@@ -10,6 +10,7 @@
 // otherwise it falls back.
 
 import { flip, createLeaf, animateLeaf } from './flip.js';
+import { ENLARGEABLE } from './lightbox.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 // Spreads wherever two readable pages fit side by side (not phones, not phones turned sideways).
@@ -145,6 +146,7 @@ export function createBook(root, pages) {
 
   // Which way a grab at this point would turn: the outer edges are handles.
   function zone(e) {
+    if (e.target.closest?.(ENLARGEABLE)) return 0; // a photo opens full size instead
     const r = stack.getBoundingClientRect();
     const edge = spread ? EDGE / 2 : EDGE;
     const fx = (e.clientX - r.left) / r.width;
@@ -312,6 +314,7 @@ export function createBook(root, pages) {
   }, { threshold: 0.5 }).observe(stack);
   document.addEventListener('keydown', (e) => {
     if (!onScreen || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (document.querySelector('dialog[open]')) return; // a photo is open full size
     if (e.key === 'ArrowRight') step(1);
     if (e.key === 'ArrowLeft') step(-1);
   });
