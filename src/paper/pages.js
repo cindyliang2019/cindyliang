@@ -20,8 +20,8 @@ function page(data, number, label, body) {
   );
 }
 
-function article(data, { kicker, headline, deck, body, photos }) {
-  return el('article', { className: 'article' }, [
+function article(data, { kicker, headline, deck, body, photos, continued }) {
+  return el('article', { className: continued ? 'article is-continued' : 'article' }, [
     el('p', { className: 'kicker', textContent: kicker }),
     el('h2', { className: 'headline', textContent: headline }),
     deck ? el('p', { className: 'deck', textContent: deck }) : null,
@@ -79,6 +79,7 @@ export function buildPages(data) {
           headline: item.headline || item.label,
           body: item.body,
           photos: item.photos,
+          continued: item.continued,
         }),
       ]),
     );

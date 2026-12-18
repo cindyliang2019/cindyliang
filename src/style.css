@@ -646,7 +646,8 @@ a:focus-visible {
   hyphens: auto;
 }
 
-.columns p:first-of-type:not(.draft)::first-letter {
+/* Only a section's first page opens with a drop cap */
+.article:not(.is-continued) .columns p:first-of-type::first-letter {
   float: left;
   font: 700 3.4em/0.85 var(--headline);
   padding: 0.05em 0.08em 0 0;
