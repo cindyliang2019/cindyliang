@@ -38,18 +38,18 @@ export function buildPages(data) {
   const inside = [
     {
       label: data.reflection.title,
-      kicker: `Reflection · ${data.term}`,
+      kicker: data.term,
       body: data.reflection.body,
     },
     {
       label: data.leadershipReflection.title,
-      kicker: `Leadership · ${data.term}`,
+      kicker: data.term,
       body: data.leadershipReflection.body,
     },
     ...data.commentaries.map((c) => ({
       label: c.category,
       headline: commentaryTitle(c),
-      kicker: c.continued ? `${c.category} · Continued` : `JEA Category: ${c.category} · ${data.term}`,
+      kicker: c.continued ? `${data.term} · Continued` : data.term,
       body: c.body,
       photos: c.photos,
       continued: c.continued,
