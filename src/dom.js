@@ -43,8 +43,8 @@ export function linkList(data) {
 }
 
 export function figures(photos = []) {
-  return photos.map(({ src, alt, caption }) =>
-    el('figure', { className: 'photo' }, [
+  return photos.map(({ src, alt, caption, inset }) =>
+    el('figure', { className: inset ? 'photo photo-inset' : 'photo' }, [
       el('img', { src, alt: alt || '', loading: 'lazy', decoding: 'async' }),
       caption ? el('figcaption', { textContent: caption }) : null,
     ]),

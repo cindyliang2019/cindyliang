@@ -25,8 +25,11 @@ function article(data, { kicker, headline, deck, body, photos }) {
     el('p', { className: 'kicker', textContent: kicker }),
     el('h2', { className: 'headline', textContent: headline }),
     deck ? el('p', { className: 'deck', textContent: deck }) : null,
-    el('div', { className: 'columns' }, paragraphs(body)),
-    ...figures(photos),
+    el('div', { className: 'columns' }, [
+      ...figures((photos || []).filter((p) => p.inset)),
+      ...paragraphs(body),
+    ]),
+    ...figures((photos || []).filter((p) => !p.inset)),
   ]);
 }
 

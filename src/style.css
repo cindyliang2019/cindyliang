@@ -622,7 +622,7 @@ a:focus-visible {
   hyphens: auto;
 }
 
-.columns p:first-child:not(.draft)::first-letter {
+.columns p:first-of-type:not(.draft)::first-letter {
   float: left;
   font: 700 3.4em/0.85 var(--headline);
   padding: 0.05em 0.08em 0 0;
@@ -645,6 +645,30 @@ a:focus-visible {
   margin-top: 0.45rem;
   font: italic 0.8rem/1.4 var(--serif);
   color: var(--muted);
+}
+
+/* Text that wraps around a photo runs a touch smaller so the page still fits */
+.columns:has(.photo-inset) {
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+/* A smaller photo set into the text, which wraps around it */
+.photo-inset {
+  float: right;
+  width: 52%;
+  margin: 0.25rem 0 0.6rem 1rem;
+}
+
+.photo-inset figcaption {
+  font-size: 0.72rem;
+  text-align: left;
+}
+
+#plain .photo-inset {
+  float: none;
+  width: auto;
+  margin: 1rem 0 1.5rem;
 }
 
 #plain .photo {
