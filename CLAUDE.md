@@ -12,6 +12,7 @@ Soft gouache/watercolor, paper grain, saturated blue sky, lush greens, cream, or
 ## Content
 All copy lives in `public/content.json`, labeled Sem. 1 2026 (Semester 1):
 - 9 JEA category commentaries, ~100 words each (at least 5 required, **including Editing and Leadership & Team Building**)
+  - Merged sections that span two pages (a `continued` entry in content.json): Editing, Leadership & Team Building (4–5) and Writing & Reporting (6–7).
 - 500-word reflection
 - 300–500-word leadership reflection
 - Resume link, staff bio link
