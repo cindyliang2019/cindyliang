@@ -42,13 +42,30 @@ export function linkList(data) {
   );
 }
 
+function figure({ src, alt, caption, inset }) {
+  return el('figure', { className: inset ? 'photo photo-inset' : 'photo' }, [
+    el('img', { src, alt: alt || '', loading: 'lazy', decoding: 'async' }),
+    caption ? el('figcaption', { textContent: caption }) : null,
+  ]);
+}
+
+// Photos marked "half" sit side by side, two to a row.
 export function figures(photos = []) {
-  return photos.map(({ src, alt, caption, inset }) =>
-    el('figure', { className: inset ? 'photo photo-inset' : 'photo' }, [
-      el('img', { src, alt: alt || '', loading: 'lazy', decoding: 'async' }),
-      caption ? el('figcaption', { textContent: caption }) : null,
-    ]),
-  );
+  const out = [];
+  let row = null;
+  for (const photo of photos) {
+    if (!photo.half) {
+      row = null;
+      out.push(figure(photo));
+      continue;
+    }
+    if (!row || row.children.length === 2) {
+      row = el('div', { className: 'photo-row' });
+      out.push(row);
+    }
+    row.append(figure(photo));
+  }
+  return out;
 }
 
 export const commentaryTitle = (c) => c.title?.trim() || c.category;

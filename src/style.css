@@ -654,6 +654,23 @@ a:focus-visible {
   color: var(--muted);
 }
 
+/* Two photos side by side; shown whole, never cropped */
+.photo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin-top: 0.4rem;
+}
+
+.photo-row .photo {
+  margin: 0;
+}
+
+.photo-row .photo img {
+  max-height: none;
+  object-fit: contain;
+}
+
 /* A smaller photo set into the text, which wraps around it */
 .photo-inset {
   float: right;
