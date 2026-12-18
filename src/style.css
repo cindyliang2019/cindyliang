@@ -682,6 +682,10 @@ a:focus-visible {
   margin-inline: auto;
 }
 
+.photo-row .photo-large img {
+  max-height: 40cqi; /* on roomy pages, fill the column */
+}
+
 .photo-row figcaption {
   text-align: center;
 }

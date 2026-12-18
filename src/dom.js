@@ -42,8 +42,8 @@ export function linkList(data) {
   );
 }
 
-function figure({ src, alt, caption, inset, whole, tall }) {
-  const className = ['photo', inset && 'photo-inset', tall && 'photo-tall', whole && 'photo-whole']
+function figure({ src, alt, caption, inset, whole, tall, large }) {
+  const className = ['photo', inset && 'photo-inset', tall && 'photo-tall', whole && 'photo-whole', large && 'photo-large']
     .filter(Boolean)
     .join(' ');
   return el('figure', { className }, [
