@@ -706,6 +706,15 @@ a:focus-visible {
   margin: 0.25rem 0 0.6rem 1rem;
 }
 
+/* Tall screenshots sit in a narrower inset, shown whole */
+.photo-inset.photo-tall {
+  width: 34%;
+}
+
+.photo-tall img {
+  max-height: none;
+}
+
 .photo-inset figcaption {
   text-align: left;
 }
