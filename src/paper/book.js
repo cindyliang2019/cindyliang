@@ -70,6 +70,8 @@ export function createBook(root, pages) {
       ? `Pages ${nums[0]}–${nums[1]} of ${n}`
       : `Page ${nums[0]} of ${n}`;
     root.classList.toggle('on-cover', spread && o === 0);
+    // A last page with no facing page sits alone on the left.
+    root.classList.toggle('on-back', spread && nums.length === 1 && o > 0);
   }
 
   function applyMode() {

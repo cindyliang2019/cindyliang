@@ -246,11 +246,15 @@ a:focus-visible {
 
 /* The closed cover sits on the right half; its shadow follows it. */
 .book-shadow {
-  transition: left 0.6s ease;
+  transition: left 0.6s ease, right 0.6s ease;
 }
 
 .is-spread.on-cover .book-shadow {
   left: 51%;
+}
+
+.is-spread.on-back .book-shadow {
+  right: 51%;
 }
 
 /* ---------- Painted spreads ---------- */
@@ -808,7 +812,6 @@ a:focus-visible {
 .page .links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
   font: 600 0.68rem/1 var(--headline);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -820,26 +823,14 @@ a:focus-visible {
   transition: background 0.2s, color 0.2s;
 }
 
-.page .links a::after {
-  content: '↗';
-  letter-spacing: 0;
-  transition: transform 0.2s;
-}
-
 .page .links a:hover,
 .page .links a:focus-visible {
   background: var(--ink);
   color: var(--newsprint);
 }
 
-.page .links a:hover::after,
-.page .links a:focus-visible::after {
-  transform: translate(2px, -2px);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .page .links a,
-  .page .links a::after {
+  .page .links a {
     transition: none;
   }
 }
