@@ -28,8 +28,9 @@ function article(data, { kicker, headline, deck, body, photos }) {
     el('div', { className: 'columns' }, [
       ...figures((photos || []).filter((p) => p.inset)),
       ...paragraphs(body),
+      ...figures((photos || []).filter((p) => p.beside)),
     ]),
-    ...figures((photos || []).filter((p) => !p.inset)),
+    ...figures((photos || []).filter((p) => !p.inset && !p.beside)),
   ]);
 }
 

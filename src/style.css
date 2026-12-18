@@ -715,6 +715,12 @@ a:focus-visible {
   margin: 0.25rem 0 0.6rem 1rem;
 }
 
+/* Under the text, in the space beside an inset */
+.photo-beside {
+  display: flow-root;
+  margin-top: 0.8rem;
+}
+
 /* Tall screenshots sit in a narrower inset, shown whole */
 .photo-inset.photo-tall {
   width: 34%;
