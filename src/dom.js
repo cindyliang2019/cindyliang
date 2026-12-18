@@ -59,18 +59,20 @@ function figure({ src, alt, caption, inset, whole, tall, large, beside }) {
   ]);
 }
 
-// Photos marked "half" sit side by side, two to a row.
+// Photos marked "half" sit side by side, two to a row; "quarter", four to a row.
 export function figures(photos = []) {
   const out = [];
   let row = null;
   for (const photo of photos) {
-    if (!photo.half) {
+    const perRow = photo.quarter ? 4 : photo.half ? 2 : 0;
+    if (!perRow) {
       row = null;
       out.push(figure(photo));
       continue;
     }
-    if (!row || row.children.length === 2) {
-      row = el('div', { className: 'photo-row' });
+    if (!row || row.children.length === perRow || row.dataset.per !== String(perRow)) {
+      row = el('div', { className: perRow === 4 ? 'photo-row photo-row-4' : 'photo-row' });
+      row.dataset.per = perRow;
       out.push(row);
     }
     row.append(figure(photo));
