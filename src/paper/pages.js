@@ -1,6 +1,6 @@
 // Builds the newspaper's pages from content.json.
-// Order: front page (masthead + contents), reflection, leadership reflection,
-// one page per JEA category, back page (about + links).
+// Order: front page (masthead + contents), reflection (one or two pages),
+// one page per JEA category, leadership reflection, back page (about + links).
 
 import { el, paragraphs, firstWords, linkList, commentaryTitle, figures } from '../dom.js';
 
@@ -41,12 +41,18 @@ export function buildPages(data) {
       label: data.reflection.title,
       kicker: data.term,
       body: data.reflection.body,
+      photos: data.reflection.photos,
     },
-    {
-      label: data.leadershipReflection.title,
-      kicker: data.term,
-      body: data.leadershipReflection.body,
-    },
+    // A long reflection can run onto a second page.
+    ...(data.reflection.continued
+      ? [{
+          label: data.reflection.title,
+          kicker: `${data.term} · Continued`,
+          body: data.reflection.continued.body,
+          photos: data.reflection.continued.photos,
+          continued: true,
+        }]
+      : []),
     ...data.commentaries.map((c) => ({
       label: c.category,
       headline: commentaryTitle(c),
@@ -55,6 +61,12 @@ export function buildPages(data) {
       photos: c.photos,
       continued: c.continued,
     })),
+    // Last, so the two-page sections keep their spreads and it faces About the Author.
+    {
+      label: data.leadershipReflection.title,
+      kicker: data.term,
+      body: data.leadershipReflection.body,
+    },
   ];
 
   const pages = [];

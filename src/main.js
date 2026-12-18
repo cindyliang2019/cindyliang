@@ -28,6 +28,10 @@ function renderPlain(data) {
     linkList(data),
     el('h2', { textContent: `${data.reflection.title} (${data.term})` }),
     ...paragraphs(data.reflection.body),
+    ...figures(data.reflection.photos),
+    ...(data.reflection.continued
+      ? [...paragraphs(data.reflection.continued.body), ...figures(data.reflection.continued.photos)]
+      : []),
     el('h2', { textContent: `${data.leadershipReflection.title} (${data.term})` }),
     ...paragraphs(data.leadershipReflection.body),
     el('h2', { textContent: `JEA Category Commentaries (${data.term})` }),
