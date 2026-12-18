@@ -1,7 +1,5 @@
 // Tiny DOM helpers shared by the newspaper and the plain-text view.
 
-export const DRAFT = '[Draft: add this text in content.json]';
-
 export function el(tag, props = {}, children = []) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
@@ -16,7 +14,7 @@ export function el(tag, props = {}, children = []) {
 
 export function paragraphs(body) {
   const text = (body || '').trim();
-  if (!text) return [el('p', { className: 'draft', textContent: DRAFT })];
+  if (!text) return []; // an empty section shows just its headline
   return text.split(/\n\s*\n/).map((p) => el('p', { textContent: p.trim() }));
 }
 
