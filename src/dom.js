@@ -42,4 +42,13 @@ export function linkList(data) {
   );
 }
 
+export function figures(photos = []) {
+  return photos.map(({ src, alt, caption }) =>
+    el('figure', { className: 'photo' }, [
+      el('img', { src, alt: alt || '', loading: 'lazy', decoding: 'async' }),
+      caption ? el('figcaption', { textContent: caption }) : null,
+    ]),
+  );
+}
+
 export const commentaryTitle = (c) => c.title?.trim() || c.category;

@@ -2,7 +2,7 @@
 // Order: front page (masthead + contents), reflection, leadership reflection,
 // one page per JEA category, back page (about + links).
 
-import { el, paragraphs, firstWords, linkList, commentaryTitle } from '../dom.js';
+import { el, paragraphs, firstWords, linkList, commentaryTitle, figures } from '../dom.js';
 
 function folio(data, number) {
   return el('header', { className: 'folio' }, [
@@ -20,12 +20,13 @@ function page(data, number, label, body) {
   );
 }
 
-function article(data, { kicker, headline, deck, body }) {
+function article(data, { kicker, headline, deck, body, photos }) {
   return el('article', { className: 'article' }, [
     el('p', { className: 'kicker', textContent: kicker }),
     el('h2', { className: 'headline', textContent: headline }),
     deck ? el('p', { className: 'deck', textContent: deck }) : null,
     el('div', { className: 'columns' }, paragraphs(body)),
+    ...figures(photos),
   ]);
 }
 
@@ -47,6 +48,7 @@ export function buildPages(data) {
       headline: commentaryTitle(c),
       kicker: c.continued ? `${c.category} · Continued` : `JEA Category: ${c.category} · ${data.term}`,
       body: c.body,
+      photos: c.photos,
       continued: c.continued,
     })),
   ];
@@ -66,6 +68,7 @@ export function buildPages(data) {
           kicker: item.kicker,
           headline: item.headline || item.label,
           body: item.body,
+          photos: item.photos,
         }),
       ]),
     );

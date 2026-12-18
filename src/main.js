@@ -1,6 +1,6 @@
 // Loads content.json and renders it twice: as the newspaper and as plain text.
 import { supportsFilm, createFilm, renderStill } from './intro/film.js';
-import { el, paragraphs, linkList, commentaryTitle } from './dom.js';
+import { el, paragraphs, linkList, commentaryTitle, figures } from './dom.js';
 import { buildPages } from './paper/pages.js';
 import { createBook } from './paper/book.js';
 import { tilt } from './paper/tilt.js';
@@ -32,6 +32,7 @@ function renderPlain(data) {
     ...data.commentaries.flatMap((c) => [
       c.continued ? null : el('h3', { textContent: `${c.category}: ${commentaryTitle(c)}` }),
       ...paragraphs(c.body),
+      ...figures(c.photos),
     ].filter(Boolean)),
   );
 }
