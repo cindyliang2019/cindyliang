@@ -607,6 +607,11 @@ a:focus-visible {
   margin-bottom: 1.1rem;
 }
 
+.about > p {
+  font-size: clamp(0.75rem, 2.45cqi, 0.95rem);
+  line-height: 1.5;
+}
+
 .deck {
   font-style: italic;
   font-size: 1.15rem;
@@ -616,7 +621,8 @@ a:focus-visible {
   columns: 14rem;
   column-gap: 2rem;
   column-rule: 1px solid #ddd;
-  font-size: 0.95rem;
+  /* Magazine-size body type: scales with the page, about 13px on a laptop */
+  font-size: clamp(0.75rem, 2.45cqi, 0.95rem);
   line-height: 1.5;
   text-align: justify;
   hyphens: auto;
@@ -645,12 +651,6 @@ a:focus-visible {
   margin-top: 0.45rem;
   font: italic 0.8rem/1.4 var(--serif);
   color: var(--muted);
-}
-
-/* Text that wraps around a photo runs a touch smaller so the page still fits */
-.columns:has(.photo-inset) {
-  font-size: 0.88rem;
-  line-height: 1.45;
 }
 
 /* A smaller photo set into the text, which wraps around it */
