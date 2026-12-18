@@ -78,7 +78,7 @@ async function init() {
   setupSkip();
   setupPlainToggle();
   try {
-    const res = await fetch('/content.json');
+    const res = await fetch('content.json');
     const data = await res.json();
     const paper = document.getElementById('paper');
     const pages = buildPages(data);

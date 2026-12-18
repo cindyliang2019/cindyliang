@@ -48,7 +48,7 @@ const size = () => (small() ? 960 : devicePixelRatio >= 1.5 ? 2560 : 1600);
 export function renderStill(stage) {
   const img = new Image();
   img.className = 'stage-still';
-  img.src = `/intro/poster-${size()}.jpg`;
+  img.src = `intro/poster-${size()}.jpg`;
   img.alt = DESCRIPTION;
   stage.prepend(img);
 }
@@ -63,8 +63,8 @@ export function createFilm(section, stage) {
   video.setAttribute('muted', '');
   video.setAttribute('playsinline', '');
   video.setAttribute('aria-hidden', 'true');
-  video.poster = `/intro/poster-${size()}.jpg`;
-  video.src = `/intro/film-${size()}.mp4`;
+  video.poster = `intro/poster-${size()}.jpg`;
+  video.src = `intro/film-${size()}.mp4`;
   video.className = 'stage-video';
   stage.setAttribute('role', 'img');
   stage.setAttribute('aria-label', DESCRIPTION);

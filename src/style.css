@@ -80,18 +80,18 @@ a:focus-visible {
   height: 100svh;
   overflow: hidden;
   /* The film's first frame shows until the video is ready */
-  background: #8cc4e8 url('/intro/poster-1600.jpg') center / cover no-repeat;
+  background: #8cc4e8 url('../intro/poster-1600.jpg') center / cover no-repeat;
 }
 
 @media (min-width: 900px) and (min-resolution: 1.5dppx) {
   .stage {
-    background-image: url('/intro/poster-2560.jpg');
+    background-image: url('../intro/poster-2560.jpg');
   }
 }
 
 @media (max-width: 899px) {
   .stage {
-    background-image: url('/intro/poster-960.jpg');
+    background-image: url('../intro/poster-960.jpg');
     background-position: 68% 50%;
   }
 }

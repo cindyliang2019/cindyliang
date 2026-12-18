@@ -3,7 +3,7 @@
   "publication": "The Campanile",
   "term": "Sem. 1 2026",
   "portrait": {
-    "src": "/photos/cindy-portrait.jpg",
+    "src": "photos/cindy-portrait.jpg",
     "alt": "Portrait of Cindy Liang smiling in a field of golden grass on a sunny hillside."
   },
   "links": {
@@ -19,25 +19,25 @@
       "body": "I used to think being a theed would be easier since they don’t write stories, but planning logistics, editing stories and post-production more than make up for that. Each cycle comes with a long list of tasks that would take one person dozens of hours and a lot of stress to finish alone, so I’ve learned to trust my four co-theeds. When time is tight, we each take the areas we're most comfortable in, and when we have more time, we try the things we still want to improve on. At the start, our communication wasn't great. Sometimes two of us did the same task without realizing it, and other times things didn't get done because each of us assumed someone else had it. We've gotten much better since then. Now we update each other on everything we've done, which keeps us efficient and gives us a bird’s-eye view of our overall progress.\n\nI think I definitely grew a lot this semester, maybe not taller, but wiser. I’ve become more considerate when problems or conflict arise, putting myself in others’ shoes before deciding next steps, and I’ve learned to let go when a task is in someone else’s hands. Excited for leadership selection next semester and another fabulous semester of Campy!",
       "photos": [
         {
-          "src": "/photos/art-seniors-reign.jpg",
+          "src": "photos/art-seniors-reign.jpg",
           "alt": "Front page of The Campanile, Oct. 21, 2026, headlined Seniors Reign, with hand-drawn doodles and SNR SZN lettering around Spirit Week photos.",
           "caption": "My Seniors Reign art.",
           "quarter": true
         },
         {
-          "src": "/photos/art-courtroom-jam.jpg",
+          "src": "photos/art-courtroom-jam.jpg",
           "alt": "Front page of The Campanile, Dec. 16, 2026, headlined Courtroom Jam, with an illustration of a gavel and flying dollar bills.",
           "caption": "My Courtroom Jam art.",
           "quarter": true
         },
         {
-          "src": "/photos/art-editorials-page.jpg",
+          "src": "photos/art-editorials-page.jpg",
           "alt": "Editorials page of The Campanile showing an illustrated, edited excerpt of California Education Code 48907 above an editorial on student journalist rights.",
           "caption": "My editorials page art.",
           "quarter": true
         },
         {
-          "src": "/photos/theeds-octopus-hat.jpg",
+          "src": "photos/theeds-octopus-hat.jpg",
           "alt": "Two of Cindy's fellow editors-in-chief in the Campanile room: one smiling at the edge of the frame, the other eating takeout with a plush octopus perched on top of their head.",
           "caption": "Two of my co-theeds.",
           "quarter": true
@@ -53,7 +53,7 @@
       "body": "I’ve grown the most when it comes to the empowerment aspect. As a mannie last semester, a lot of the work I did was on my own, and I had full control over the pages I was checking. This semester as theed, though, I’m aware of almost everything happening in regards to Campy—the stories being written, the way pages are being designed, the way business expenses and earnings are tracked, the way social media posts are being made, etc., and initially I jumped in to assist every time anything got the slightest bit challenging, and although that might’ve prevented larger errors down the road, staffers never got the opportunity to make mistakes and grow from them. After realizing that, I backed off more, becoming more of an empowerer rather than an assist or partner, and I noticed staffers who made mistakes or faced challenges were prouder of themselves and their work after it was published, so I’ve learned that although I’m capable of helping and seeing early that an idea probably wouldn’t end up working out, letting staffers problem-solve and communicate with us when they need help is a better way for them to become stronger journalists and people.",
       "photos": [
         {
-          "src": "/photos/campanile-staff.jpg",
+          "src": "photos/campanile-staff.jpg",
           "alt": "Selfie of the Campanile adviser in a Viking helmet with about two dozen smiling staff members on a sunny rooftop.",
           "caption": "The Campanile staff.",
           "whole": true,
@@ -63,7 +63,7 @@
     },
     "photos": [
       {
-        "src": "/photos/campanile-seniors.jpg",
+        "src": "photos/campanile-seniors.jpg",
         "alt": "Nine Campanile seniors in white togas and flower crowns posing with palms pressed together on a sunny rooftop.",
         "caption": "The Campanile seniors.",
         "inset": true
@@ -78,14 +78,14 @@
       "body": "Going into being an EIC, my goal was to be a leader who’s accountable, humble and inclusive, so each day I walked into Campy this semester, I tried to live up to those standards by keeping a todo list, learning from my peers and making an effort to connect with staffers more personally. We implemented check-ins, which helped with that last goal, and now, many staffers feel comfortable coming to me when they’re struggling with Campy, other classes or something in their personal lives, which helps with overall team building and communication.",
       "photos": [
         {
-          "src": "/photos/spotlight-help-call.jpg",
+          "src": "photos/spotlight-help-call.jpg",
           "inset": true,
           "tall": true,
           "alt": "Late-night video call screenshot: Cindy Liang and three Spotlight staffers on a group call.",
           "caption": "Helping the Spotlight staff with Cycle 2 over a late-night call, after they asked for help."
         },
         {
-          "src": "/photos/theeds-work-session.jpg",
+          "src": "photos/theeds-work-session.jpg",
           "beside": true,
           "alt": "Selfie of Cindy Liang with three fellow editors-in-chief working on laptops around a table, with snacks.",
           "caption": "Working with three of my four fellow editors-in-chief."
@@ -99,21 +99,21 @@
       "body": "Over the summer, the five of us theeds met up with theeds25 and 26 a couple times to learn about their experiences and what they thought they could’ve done better, so that we could work to improve those aspects this year. Many of them mentioned the pain of staying up late on production Sundays doing page checks, so we changed that this year, where theed production is on Saturday and no one needs to sleep late on Sundays for production anymore.",
       "photos": [
         {
-          "src": "/photos/theeds-campfire.jpg",
+          "src": "photos/theeds-campfire.jpg",
           "half": true,
           "large": true,
           "alt": "Cindy Liang and a former editor-in-chief smiling beside a campfire with grilled pastries, a tent behind them.",
           "caption": "Camping with theeds25 and theeds26."
         },
         {
-          "src": "/photos/theeds-river.jpg",
+          "src": "photos/theeds-river.jpg",
           "half": true,
           "large": true,
           "alt": "Selfie of Cindy Liang with past and current editors-in-chief sitting on rocks in a shallow river.",
           "caption": "Cooling off in the river on the same trip."
         },
         {
-          "src": "/photos/theeds-dinner.jpg",
+          "src": "photos/theeds-dinner.jpg",
           "whole": true,
           "alt": "Cindy Liang and past and current editors-in-chief making silly faces around a checkered-tablecloth dinner table at an Italian restaurant.",
           "caption": "Dinner with theeds25."
@@ -127,13 +127,13 @@
       "body": "Over the summer, my sister and I worked on a story about different roles in the film industry, with the goal of highlighting workers who aren’t usually featured in the entertainment press, to open students’ eyes to the range of possibilities within the film industry. We reached out to over 50 sources; none of the first 10 responded, but the eleventh person we reached out to, a senior animator at Pixar, said yes to an interview. From there, we gained momentum, and by the forty-eighth email, I was interviewing the lead stunt coordinator for one of my favorite TV shows. That experience was my first time engaging as a journalist with the film industry, so I learned a lot about communication chains between agents, managers and actors, and the best ways to reach desired interviewees in Hollywood, which could come in handy when staffers want to reach out to similar sources in the future. It was also really rewarding to see a story we initially were skeptical of and struggled to get interviews to be so strong in the end.",
       "photos": [
         {
-          "src": "/photos/barrett-interview.jpg",
+          "src": "photos/barrett-interview.jpg",
           "inset": true,
           "alt": "Video call screenshot: Cindy Liang on the left, Daniel Barrett on the right.",
           "caption": "Interviewing Daniel Barrett, a lead VFX artist on James Cameron’s “Avatar” films."
         },
         {
-          "src": "/photos/coney-interview.jpg",
+          "src": "photos/coney-interview.jpg",
           "alt": "Video call screenshot: Cindy Liang on the left, Crystal Coney on the right.",
           "caption": "Interviewing actress Crystal Coney for the same story."
         }
@@ -146,13 +146,13 @@
       "body": "In addition to that story, I wrote a column with Dalia reviewing “Spider-Man: Brand New Day,” where I got to exercise sharing my opinion journalistically and revive The Double Take, and I also wrote a SCOOP with Kira on personality tests, their accuracy and their applications in the world. In that story, there was a lot of scientific, psychology-related information and statistics, so we practiced verifying quotes and information before asking for edits. As an EIC, I’ve been contributing to the editorial writing process as well.",
       "photos": [
         {
-          "src": "/photos/spiderman.jpg",
+          "src": "photos/spiderman.jpg",
           "alt": "A darkened movie theater, the screen glowing with a pixel-art Spider-Man scene of a planet in space.",
           "caption": "At the theater for “Spider-Man: Brand New Day,” the film Dalia and I reviewed for The Double Take.",
           "inset": true
         },
         {
-          "src": "/photos/staff-editorials.jpg",
+          "src": "photos/staff-editorials.jpg",
           "whole": true,
           "alt": "Six staff editorials from The Campanile by the Editors-in-Chief: “MVHS principal should reinstate former journalism adviser, respect student journalist rights”; “District should eliminate restrictions on free food to strengthen community building at ASB, club, PTA events”; “Breaking Down the Walls encourages bonding but should better accomodate academic schedules”; “Vote Wang, Craig for school board”; “Vote yes on Measure J to keep Cubberley in community hands”; “SJP mosque field trip should have been executed differently.”",
           "caption": "Our staff editorials this year, written by the editors-in-chief."
@@ -178,19 +178,19 @@
       "body": "I’ve engaged with design in many different ways this year. One way was through designing spreads for the two SCOOPs I co-wrote; both design processes presented challenges regarding story word counts, where the entertainment industry story was hard to fit on a double truck, and the opposite was the case for the personality test story. I learned from those designs that it’s OK to fully scrap a previous idea for a new one and that artist communication is key.\n\nAlthough I’m not a mannie anymore this year, I still stay engaged with design as a theed during production, where each cycle I give suggestions to staffers and revise pages during theed production based on Campy InDesign standards. Two cycles a semester, I also stay active on Slack during Sunday production, doing final reviews of pages checked by the mannies before sending to the printer.",
       "photos": [
         {
-          "src": "/photos/sunday-production-slack.jpg",
+          "src": "photos/sunday-production-slack.jpg",
           "inset": true,
           "alt": "Slack screenshot from the mannies channel: Cindy shares a marked-up screenshot of the front page’s top bar, and a managing editor replies “ohhhh, i get it.”",
           "caption": "Sunday production on Slack: suggesting fixes to the managing editors based on our style guide."
         },
         {
-          "src": "/photos/scoop-spread-film.jpg",
+          "src": "photos/scoop-spread-film.jpg",
           "half": true,
           "alt": "Lifestyle double truck “Going Behind the Scenes”: profiles of film and TV workers with cutout photos and orange accents.",
           "caption": "“Going Behind the Scenes,” the entertainment industry SCOOP. Sept. 23, 2026."
         },
         {
-          "src": "/photos/scoop-spread-personality.jpg",
+          "src": "photos/scoop-spread-personality.jpg",
           "half": true,
           "alt": "Lifestyle double truck “Self Portrait Within Letters”: the MBTI scissors illustration and pie charts of survey results.",
           "caption": "“Self Portrait Within Letters,” the personality test SCOOP. Nov. 18, 2026."
@@ -216,25 +216,25 @@
       "body": "This year, we’ve solidified a couple roles that have been able to help us improve readership: newsletter editor, web editor, business manager and social media manager. I, along with the other EICs, have been overseeing these roles, ensuring they’re carrying out what’s expected of them. We revived our newsletter using a platform called Beehiv, and the newsletter has been successfully sent out each cycle to subscribers since then. Our web editor has been improving website readability and updating outdated information, which has helped with engagement and communication between us and businesses who want to advertise. Our business manager has been mailing out subscriptions, so our issues can reach areas beyond just Palo Alto, and our social media manager and Evan have been making posts and videos to improve readership as well.",
       "photos": [
         {
-          "src": "/photos/social-spotlight-post.jpg",
+          "src": "photos/social-spotlight-post.jpg",
           "quarter": true,
           "alt": "Instagram graphic for the Spotlight story Human Connection Rewired, with an illustrated figure hugging a laptop screen.",
           "caption": "A Spotlight post on our Instagram."
         },
         {
-          "src": "/photos/campy-cuts-video.jpg",
+          "src": "photos/campy-cuts-video.jpg",
           "quarter": true,
           "alt": "Title card reading The Campanile Presents Campy Cuts.",
           "caption": "Campy Cuts, a video series by Evan Chevsky."
         },
         {
-          "src": "/photos/newsletter-issue4.jpg",
+          "src": "photos/newsletter-issue4.jpg",
           "quarter": true,
           "alt": "The Campanile newsletter, Issue 4, 2026, featuring a story on the local student press lawsuit.",
           "caption": "Our revived newsletter, sent each cycle on Beehiv."
         },
         {
-          "src": "/photos/website-about-us.jpg",
+          "src": "photos/website-about-us.jpg",
           "quarter": true,
           "alt": "The Campanile website's About Us page with the staff photo.",
           "caption": "The website's updated About Us page and staff photo."
