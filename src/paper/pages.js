@@ -82,12 +82,17 @@ export function buildPages(data) {
   pages.push(
     page(data, backNumber, 'About the Author', [
       el('article', { className: 'article about' }, [
-        el('p', { className: 'kicker', textContent: `About · ${data.term}` }),
+        el('p', { className: 'kicker', textContent: data.term }),
         el('h2', { className: 'headline', textContent: 'About the Author' }),
-        el('p', {
-          textContent: `${data.name} is a journalist with ${data.publication}. This portfolio collects work from ${data.term}.`,
-        }),
-        linkList(data),
+        el('div', { className: 'about-body' }, [
+          data.portrait
+            ? el('img', { className: 'portrait', src: data.portrait.src, alt: data.portrait.alt || '', decoding: 'async' })
+            : null,
+          el('p', {
+            textContent: `${data.name} is a journalist with ${data.publication}. This portfolio collects work from ${data.term}.`,
+          }),
+          linkList(data),
+        ]),
       ]),
     ]),
   );

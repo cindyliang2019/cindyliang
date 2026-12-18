@@ -23,6 +23,7 @@ function renderPlain(data) {
   plain.append(
     el('h1', { textContent: `${data.name}: Journalism Portfolio` }),
     el('p', { textContent: `${data.publication}, ${data.term}` }),
+    data.portrait ? el('img', { className: 'portrait', src: data.portrait.src, alt: data.portrait.alt || '' }) : '',
     linkList(data),
     el('h2', { textContent: `${data.reflection.title} (${data.term})` }),
     ...paragraphs(data.reflection.body),
