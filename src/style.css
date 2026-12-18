@@ -667,8 +667,15 @@ a:focus-visible {
 }
 
 .photo-row .photo img {
-  max-height: none;
-  object-fit: contain;
+  width: auto;
+  max-width: 100%;
+  max-height: 25cqi; /* shrinks to fit the page, never cropped */
+  object-fit: fill;
+  margin-inline: auto;
+}
+
+.photo-row figcaption {
+  text-align: center;
 }
 
 /* Shown whole, never cropped: shrinks to fit the page instead */
