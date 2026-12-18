@@ -41,12 +41,14 @@ function follow(t) {
 }
 
 const small = () => Math.min(screen.width, screen.height) < 700 || innerWidth < 900;
+// Sharp screens (Retina) get the full-size film; the 1600 one would look soft there.
+const size = () => (small() ? 960 : devicePixelRatio >= 1.5 ? 2560 : 1600);
 
 // Reduced motion (or no video support): the film's first frame as a still.
 export function renderStill(stage) {
   const img = new Image();
   img.className = 'stage-still';
-  img.src = small() ? '/intro/poster-960.jpg' : '/intro/poster-1600.jpg';
+  img.src = `/intro/poster-${size()}.jpg`;
   img.alt = DESCRIPTION;
   stage.prepend(img);
 }
@@ -56,14 +58,13 @@ export function supportsFilm() {
 }
 
 export function createFilm(section, stage) {
-  const size = small() ? 960 : 1600;
   const video = document.createElement('video');
   Object.assign(video, { muted: true, playsInline: true, preload: 'auto', disablePictureInPicture: true });
   video.setAttribute('muted', '');
   video.setAttribute('playsinline', '');
   video.setAttribute('aria-hidden', 'true');
-  video.poster = `/intro/poster-${size}.jpg`;
-  video.src = `/intro/film-${size}.mp4`;
+  video.poster = `/intro/poster-${size()}.jpg`;
+  video.src = `/intro/film-${size()}.mp4`;
   video.className = 'stage-video';
   stage.setAttribute('role', 'img');
   stage.setAttribute('aria-label', DESCRIPTION);

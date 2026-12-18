@@ -24,7 +24,7 @@ All copy lives in `public/content.json`, labeled Sem. 1 2026 (Semester 1):
 4. [x] 3D page turns with a curved lift and shading while it turns.
 5. [x] Cursor tilt with spring physics, soft cast shadows, paper grain.
 6. [x] Plain-text view and a Skip intro button that jumps straight to the newspaper.
-7. [x] Scroll story is Cindy's own animated film (`public/intro/film-1600.mp4`, `film-960.mp4`, posters). `src/intro/film.js` scrubs it with scroll.
+7. [x] Scroll story is Cindy's own animated film (`public/intro/film-2560.mp4` for Retina screens, `film-1600.mp4`, `film-960.mp4`, posters; source: `~/Desktop/most. updated film.mp4`). `src/intro/film.js` scrubs it with scroll.
 8. [x] On narrow screens the crop slides to follow the balloon.
 9. [x] After the landing, the camera zooms into the newspaper on the porch, then crossfades into the magazine.
 10. [ ] Dog and robin reactions, margin flowers and bread, optimize images, test on mobile.
